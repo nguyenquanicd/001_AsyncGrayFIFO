@@ -321,6 +321,7 @@ Port names follow REF-003. Widths use `LPARA_*` (Section 8). Every port of every
 | `o_empty` | Output | 1 | level (LVL-STS) | FIFO has no word to read (read view). Reads are rejected while it is 1 | CLK-RD | Active-high | 1 | Combinational from the read pointer register and the synchronized write pointer. Falls late after a write (pessimistic). 1 during the whole software reset (Section 10.7) |
 | `o_empty_thr` | Output | 1 | level (LVL-STS) | Occupancy estimate is less than or equal to `i_empty_thr` (REQ-FUNC-010) | CLK-RD | Active-high | Combinational function of `i_empty_thr` and the pointers | Combinational like `o_empty` |
 | `o_underflow` | Output | 1 | pulse (1 cycle, PULSE) | A read was requested while empty and was dropped | CLK-RD | Active-high | 0 | Registered. 1 for one read-clock cycle, in the cycle after the rejected request. Not sticky |
+| `o_rd_blk` | Output | 1 | level (LVL-STS) | Read side blocked by the software reset: 1 while the synchronized reset request is 1 or the read reset FSM is not in RUN. It is the term that forces `o_empty` and `o_empty_thr` to 1. Added for a consumer that holds read-ahead entries and must discard them when the FIFO is flushed (AES-GCM accelerator, its DEC-053); every other user leaves it open | CLK-RD | Active-high | 0 | Combinational: the synchronized request flop ORed with the state decode of the read reset FSM; no new logic. 0 in normal operation |
 
 **`m_vlsit_afifo_wr`** (CLK-WR): carries `i_clk_wr`, `i_rst_n_wr`, `i_wr_en`, `i_wr_data`, `i_full_thr`, `o_full`, `o_full_thr`, `o_overflow`, `i_rst_n_sw`, `o_sw_rst_busy` of the top with the same meaning, plus:
 
@@ -334,7 +335,7 @@ Port names follow REF-003. Widths use `LPARA_*` (Section 8). Every port of every
 | `o_req_wr` | Output | 1 | level (REG-LVL) | Software reset request register `req_wr`, the launch register of CDC-005 | CLK-WR | 0 | Set by the write FSM in the cycle after it takes the request, cleared when it releases the request |
 | `i_ack_rd` | Input | 1 | level (REG-LVL) | Software reset acknowledge from `m_vlsit_afifo_rd` (CLK-RD). Enters a 1-bit synchronizer inside this module (CDC-006) | CLK-WR | - | Asynchronous to `i_clk_wr`; no logic before the first stage |
 
-**`m_vlsit_afifo_rd`** (CLK-RD): carries `i_clk_rd`, `i_rst_n_rd`, `i_rd_en`, `i_empty_thr`, `o_rd_data`, `o_empty`, `o_empty_thr`, `o_underflow` of the top with the same meaning, plus:
+**`m_vlsit_afifo_rd`** (CLK-RD): carries `i_clk_rd`, `i_rst_n_rd`, `i_rd_en`, `i_empty_thr`, `o_rd_data`, `o_empty`, `o_empty_thr`, `o_underflow`, `o_rd_blk` of the top with the same meaning, plus:
 
 | Port | Direction | Width | Signal type | Meaning (function) | Clock domain | Reset / idle value | Update time |
 |---|---|---|---|---|---|---|---|

@@ -44,6 +44,7 @@ module m_vlsit_afifo_rd #(
   output logic                         o_empty,
   output logic                         o_empty_thr,
   output logic                         o_underflow,
+  output logic                         o_rd_blk,
 
   // Software reset handshake with the write side
   input  wire                          i_req_wr,
@@ -196,6 +197,7 @@ module m_vlsit_afifo_rd #(
   // Output mapping: registered flags and pointer, the memory read address and the read data.
   // The address is the low bits of the next read pointer, so after an accepted read the storage
   // output already shows the next word (show-ahead, DEC-022). The storage is read every cycle.
+  assign o_rd_blk      = w_rd_blk;
   assign o_underflow   = reg_underflow;
   assign o_rd_gray     = reg_rgray;
   assign o_ack_rd      = reg_ack_rd;
