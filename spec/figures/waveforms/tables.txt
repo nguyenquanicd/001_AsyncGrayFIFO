@@ -71,19 +71,15 @@ Check of the read interface inputs: 0 change(s) of i_rd_en outside a rising edge
 META_S2
 | No. | Time (ns) | What happens |
 |---:|---:|---|
-| 1 | 119.0 | Bit 0 changes to 1 at the last synchronizer stage. The model chose 1 extra cycle(s): latency 2 cycles after the first capturing edge, so the model output changes 14 ns after the plain chain output. |
-| 2 | 231.0 | Bit 0 changes to 0 at the last synchronizer stage. The model chose 2 extra cycle(s): latency 3 cycles after the first capturing edge, so the model output changes 28 ns after the plain chain output. |
-| 3 | 301.0 | Bit 2 changes to 1 at the last synchronizer stage. The model chose 0 extra cycle(s): latency 1 cycles after the first capturing edge, so the model output changes 0 ns after the plain chain output. |
-| 4 | 441.0 | Bit 3: the pending change to 1 is replaced by the new input value 0; the delay restarts. |
+| 1 | 119.0 | Bit 0 changes to 1 at the last synchronizer stage. The first flop captured the new value: extra delay 0 cycle(s), latency 1 cycles after the first capturing edge, so the model output changes 0 ns after the plain chain output. |
+| 2 | 175.0 | Bit 1 changes to 1 at the last synchronizer stage. The first flop captured the old value: extra delay 1 cycle(s), latency 2 cycles after the first capturing edge, so the model output changes 14 ns after the plain chain output. |
 
-All latency choices of the run with S = 2: t=119.0 ns bit 0 extra 1 (latency 2); t=175.0 ns bit 1 extra 1 (latency 2); t=231.0 ns bit 0 extra 2 (latency 3); t=301.0 ns bit 2 extra 0 (latency 1); t=357.0 ns bit 0 extra 1 (latency 2); t=427.0 ns bit 3 extra 2 (latency 3); t=441.0 ns bit 3 extra 0 (latency 1); t=525.0 ns bit 3 extra 1 (latency 2)
+All latencies observed in the run with S = 2: t=119.0 ns bit 0 extra 0 (latency 1); t=175.0 ns bit 1 extra 1 (latency 2); t=231.0 ns bit 0 extra 0 (latency 1); t=301.0 ns bit 2 extra 0 (latency 1); t=357.0 ns bit 0 extra 0 (latency 1); t=427.0 ns bit 3 extra 0 (latency 1); t=441.0 ns bit 3 extra 0 (latency 1); t=525.0 ns bit 3 extra 0 (latency 1)
 
 META_S3
 | No. | Time (ns) | What happens |
 |---:|---:|---|
-| 1 | 133.0 | Bit 0 changes to 1 at the last synchronizer stage. The model chose 2 extra cycle(s): latency 4 cycles after the first capturing edge, so the model output changes 28 ns after the plain chain output. |
-| 2 | 189.0 | Bit 1 changes to 1 at the last synchronizer stage. The model chose 1 extra cycle(s): latency 3 cycles after the first capturing edge, so the model output changes 14 ns after the plain chain output. |
-| 3 | 245.0 | Bit 0 changes to 0 at the last synchronizer stage. The model chose 0 extra cycle(s): latency 2 cycles after the first capturing edge, so the model output changes 0 ns after the plain chain output. |
-| 4 | 455.0 | Bit 3: the pending change to 1 is replaced by the new input value 0; the delay restarts. |
+| 1 | 133.0 | Bit 0 changes to 1 at the last synchronizer stage. The first flop captured the new value: extra delay 0 cycle(s), latency 2 cycles after the first capturing edge, so the model output changes 0 ns after the plain chain output. |
+| 2 | 189.0 | Bit 1 changes to 1 at the last synchronizer stage. The first flop captured the old value: extra delay 1 cycle(s), latency 3 cycles after the first capturing edge, so the model output changes 14 ns after the plain chain output. |
 
-All latency choices of the run with S = 3: t=133.0 ns bit 0 extra 2 (latency 4); t=189.0 ns bit 1 extra 1 (latency 3); t=245.0 ns bit 0 extra 0 (latency 2); t=315.0 ns bit 2 extra 1 (latency 3); t=371.0 ns bit 0 extra 0 (latency 2); t=441.0 ns bit 3 extra 2 (latency 4); t=455.0 ns bit 3 extra 1 (latency 3); t=539.0 ns bit 3 extra 1 (latency 3)
+All latencies observed in the run with S = 3: t=133.0 ns bit 0 extra 0 (latency 2); t=189.0 ns bit 1 extra 1 (latency 3); t=245.0 ns bit 0 extra 0 (latency 2); t=315.0 ns bit 2 extra 0 (latency 2); t=371.0 ns bit 0 extra 0 (latency 2); t=441.0 ns bit 3 extra 0 (latency 2); t=455.0 ns bit 3 extra 0 (latency 2); t=539.0 ns bit 3 extra 1 (latency 3)

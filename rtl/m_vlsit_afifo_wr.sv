@@ -1,9 +1,9 @@
 /*
- * Project      : VLSIT Common RTL library
- * Author       : Nguyen Quan and Claude Sonnet 5.5 (user)
+ * Project      : VLSIT Q3OPENIP
+ * Author       : Nguyen Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-10-22
+ * Date         : 2026-12-17
  * Description  : Write side of the asynchronous Gray FIFO (write clock domain). It holds the binary
  *                and Gray write pointer, the full and full-threshold flags, the overflow pulse, the
  *                memory write port outputs, the synchronizer of the read Gray pointer, the write
@@ -12,6 +12,9 @@
  *                writes are blocked at once, the read side resets its pointer first and
  *                acknowledges, then the write pointer is reset; the write side is released last.
  *                o_sw_rst_busy is a flip-flop that is 1 while the write FSM is not in RUN.
+ *                HIE-02 note (R-011): HIE-02 applies to the design top only. This module
+ *                holds the write-side logic and instances of m_vlsit_afifo_sync, which
+ *                keeps the synchronizer cells in their own wrapper (CLK-02, HIE-07).
  */
 `timescale 1ns/1ps
 
@@ -231,9 +234,9 @@ module m_vlsit_afifo_wr #(
 
   // Synchronizer of the read Gray pointer (CDC-002), reset to the Gray value 0.
   m_vlsit_afifo_sync #(
-    .PARA_AFIFO_SYNC_W        (LPARA_PTR_W),
-    .PARA_AFIFO_SYNC_RST_VAL  (32'd0),
-    .PARA_AFIFO_CELL_TYPE         (PARA_AFIFO_CELL_TYPE)
+    .PARA_AFIFO_SYNC_W       (LPARA_PTR_W),
+    .PARA_AFIFO_SYNC_RST_VAL (32'd0),
+    .PARA_AFIFO_CELL_TYPE    (PARA_AFIFO_CELL_TYPE)
   ) u_sync_rd_gray (
     .i_clk_dst   (i_clk_wr),
     .i_rst_n_dst (i_rst_n_wr),
@@ -243,9 +246,9 @@ module m_vlsit_afifo_wr #(
 
   // Synchronizer of the software reset acknowledge (CDC-006), one bit, reset to 0.
   m_vlsit_afifo_sync #(
-    .PARA_AFIFO_SYNC_W        (32'd1),
-    .PARA_AFIFO_SYNC_RST_VAL  (32'd0),
-    .PARA_AFIFO_CELL_TYPE         (PARA_AFIFO_CELL_TYPE)
+    .PARA_AFIFO_SYNC_W       (32'd1),
+    .PARA_AFIFO_SYNC_RST_VAL (32'd0),
+    .PARA_AFIFO_CELL_TYPE    (PARA_AFIFO_CELL_TYPE)
   ) u_sync_ack (
     .i_clk_dst   (i_clk_wr),
     .i_rst_n_dst (i_rst_n_wr),

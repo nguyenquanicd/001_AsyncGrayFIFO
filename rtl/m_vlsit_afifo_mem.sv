@@ -1,9 +1,9 @@
 /*
- * Project      : VLSIT Common RTL library
- * Author       : Nguyen Quan and Claude Sonnet 5.5 (user)
+ * Project      : VLSIT Q3OPENIP
+ * Author       : Nguyen Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-10-22
+ * Date         : 2026-12-17
  * Description  : FIFO storage of the asynchronous Gray FIFO: DEPTH words of DATA_W bits with one
  *                write port (write clock) and one read port (read clock). Either an RTL array
  *                (default) or the library SRAM wrapper m_vlsit_afifo_ram_macro. The read is
@@ -11,6 +11,9 @@
  *                captures the word of i_rd_addr in every read-clock cycle (no read enable). The
  *                storage has no reset: its content is consumed only after the write pointer has
  *                proved that the entry was written (SEQ-04).
+ *                HIE-02 note (R-011): HIE-02 applies to the design top only. This module
+ *                holds the RTL array and the instance of m_vlsit_afifo_ram_macro, which
+ *                keeps the SRAM macro in its own wrapper (HIE-07).
  */
 `timescale 1ns/1ps
 

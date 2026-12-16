@@ -1,0 +1,71 @@
+{
+ "signal": [
+  {
+   "name": "event",
+   "wave": "z...=.........=.=.............",
+   "data": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  [
+   "WRITE DOMAIN (i_clk_wr, period 10 ns)",
+   {
+    "name": "i_clk_wr",
+    "wave": "101010101010101010101010101010"
+   },
+   {
+    "name": "i_rst_n_sw (active-low)",
+    "wave": "1...0........................."
+   },
+   {
+    "name": "write reset FSM",
+    "wave": "=.=...........=.=.............",
+    "data": [
+     "HOLD",
+     "REL",
+     "RUN",
+     "REQ"
+    ]
+   },
+   {
+    "name": "write blocked (wr_blk)",
+    "wave": "1............................."
+   },
+   {
+    "name": "o_sw_rst_busy (flip-flop)",
+    "wave": "1.............0.1............."
+   },
+   {
+    "name": "req_wr (to read domain)",
+    "wave": "1.0.............1............."
+   },
+   {
+    "name": "ack (synchronized in wr)",
+    "wave": "1...........0...............1."
+   },
+   {
+    "name": "i_wr_en",
+    "wave": "0...1........................."
+   },
+   {
+    "name": "write accepted",
+    "wave": "0............................."
+   },
+   {
+    "name": "o_full",
+    "wave": "1............................."
+   }
+  ]
+ ],
+ "head": {
+  "text": "o_sw_rst_busy between two sequences (scenario 3, one-cycle gap) (1 cycle = 5 ns, from 316 ns to 466 ns)"
+ },
+ "foot": {
+  "text": "numbers = events of the table next to the figure"
+ },
+ "config": {
+  "hscale": 1
+ }
+}

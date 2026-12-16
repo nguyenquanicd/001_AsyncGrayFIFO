@@ -193,7 +193,7 @@
    "name": "Read interface (CLK-RD)",
    "category": "handshake (request, flags, show-ahead data)",
    "active": "external reader -> TOP",
-   "signals": "external -> TOP: i_rd_en [level], i_empty_thr [static]; TOP -> external: o_rd_data, o_empty [level], o_empty_thr [level], o_underflow [pulse]"
+   "signals": "external -> TOP: i_rd_en [level], i_empty_thr [static]; TOP -> external: o_rd_data, o_empty [level], o_empty_thr [level], o_underflow [pulse], o_rd_blk [level]"
   },
   {
    "id": "SRST",

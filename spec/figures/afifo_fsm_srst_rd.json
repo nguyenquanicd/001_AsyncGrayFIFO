@@ -1,0 +1,77 @@
+{
+  "page_name": "FSM_SRST_RD",
+  "out_name": "afifo_fsm_srst_rd.drawio",
+  "function": "Read software reset FSM of m_vlsit_afifo_rd (CLK-RD)",
+  "initial": "ENUM_ST_RUN",
+  "reset": {
+    "signal": "i_rst_n_rd",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "ENUM_ST_RUN",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_RST",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_ACK",
+      "conditional_exit": true,
+      "hold_conditions": []
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "release",
+      "expression": "!w_req_s && (w_wgray_s == '0)"
+    }
+  ],
+  "global_overrides": [
+    {
+      "id": "G1",
+      "source": "ILLEGAL ENCODING (2'b11)",
+      "destination": "ENUM_ST_RUN",
+      "expression": "default branch of the next-state case",
+      "note": "Recovery of an invalid state code; checked by t_fsm_state_fault"
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_RUN",
+      "dst": "ENUM_ST_RUN",
+      "label": "",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_RUN",
+      "dst": "ENUM_ST_RST",
+      "label": "w_req_s",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_RST",
+      "dst": "ENUM_ST_ACK",
+      "label": "always",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_ACK",
+      "dst": "ENUM_ST_ACK",
+      "label": "",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_ACK",
+      "dst": "ENUM_ST_RUN",
+      "label": "release",
+      "route_type": "straight"
+    }
+  ],
+  "layout": {
+    "route_candidates": 30
+  }
+}

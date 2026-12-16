@@ -1,9 +1,9 @@
 /*
- * Project      : VLSIT Common RTL library
- * Author       : Nguyen Quan and Claude Sonnet 5.5 (user)
+ * Project      : VLSIT Q3OPENIP
+ * Author       : Nguyen Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-10-22
+ * Date         : 2026-12-17
  * Description  : Structural top of the asynchronous Gray FIFO with a software reset. It
  *                instantiates the write module, the read module and the FIFO storage and holds no
  *                logic. Write clock domain: i_clk_wr and the write interface. Read clock domain:
@@ -12,6 +12,7 @@
  *                m_vlsit_afifo_wr through m_vlsit_afifo_sync. i_rst_n_sw (active-low, write
  *                clock domain) starts the software reset; o_sw_rst_busy tells when the write
  *                side is released.
+ *                o_rd_blk is passed from u_vlsit_afifo_rd (DEC-049).
  */
 `timescale 1ns/1ps
 
@@ -80,9 +81,9 @@ module m_vlsit_afifo_top #(
 
   // Write side: write pointer, full flags, overflow, software reset FSM, memory write port.
   m_vlsit_afifo_wr #(
-    .PARA_AFIFO_DEPTH         (PARA_AFIFO_DEPTH),
-    .PARA_AFIFO_DATA_W        (PARA_AFIFO_DATA_W),
-    .PARA_AFIFO_CELL_TYPE         (PARA_AFIFO_CELL_TYPE)
+    .PARA_AFIFO_DEPTH     (PARA_AFIFO_DEPTH),
+    .PARA_AFIFO_DATA_W    (PARA_AFIFO_DATA_W),
+    .PARA_AFIFO_CELL_TYPE (PARA_AFIFO_CELL_TYPE)
   ) u_vlsit_afifo_wr (
     .i_clk_wr        (i_clk_wr),
     .i_rst_n_wr      (i_rst_n_wr),
@@ -105,9 +106,9 @@ module m_vlsit_afifo_top #(
 
   // Read side: read pointer, empty flags, underflow, software reset FSM, memory read port.
   m_vlsit_afifo_rd #(
-    .PARA_AFIFO_DEPTH         (PARA_AFIFO_DEPTH),
-    .PARA_AFIFO_DATA_W        (PARA_AFIFO_DATA_W),
-    .PARA_AFIFO_CELL_TYPE         (PARA_AFIFO_CELL_TYPE)
+    .PARA_AFIFO_DEPTH     (PARA_AFIFO_DEPTH),
+    .PARA_AFIFO_DATA_W    (PARA_AFIFO_DATA_W),
+    .PARA_AFIFO_CELL_TYPE (PARA_AFIFO_CELL_TYPE)
   ) u_vlsit_afifo_rd (
     .i_clk_rd        (i_clk_rd),
     .i_rst_n_rd      (i_rst_n_rd),

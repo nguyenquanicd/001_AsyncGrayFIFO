@@ -1,72 +1,50 @@
-# 001 AsyncGrayFIFO
+# 001_AsyncGrayFIFO
 
-## IP overview and status
+[1. Overview and features](#1-overview-and-features) · [2. Block diagram](#2-block-diagram) · [3. Verification status](#3-verification-status) · [4. RTL and simulation](#4-rtl-and-simulation) · [5. Tổng quan](#5-tổng-quan)
 
-Asynchronous first-in, first-out (FIFO) buffer with Gray-pointer clock-domain crossing (CDC), coordinated reset, thresholds, and optional memory macro.
+## 1. Overview and features
 
-**Status:** Inventory: 5 RTL source file(s), 2 specification/reference artifact(s), and 0 verification file(s) are present. Functional, lint, CDC/RDC, formal, and synthesis status was not rerun or re-certified by this directory reorganization.
+AsyncGrayFIFO transfers data in order between write and read clocks that are unrelated. The write and read pointers cross the clock domains as Gray codes through configurable synchronizers. For clocks derived from a common source, use [002_SyncFIFO](https://github.com/nguyenquanicd/002_SyncFIFO).
 
-## Standard directory structure
+**[Asynchronous Gray-Code FIFO Design Specification](spec/AsyncGrayFIFO_Design_Specification.md)**
 
-~~~text
-<IP>/
-├── README.md             Overall IP description and current status
-├── LICENSE               Usage terms and retained upstream notices
-├── spec/
-│   ├── README.md          Index of key specifications, registers, and figures
-│   └── spec/figures/           Block diagrams, waveforms, and specification figures
-├── rtl/                   Active synthesizable RTL; the sole filelist is filelist.f
-├── lint/                  Lint setup and retained lint evidence
-├── cdc/                   Clock-domain-crossing analysis and reports
-├── rdc/                   Reset-domain-crossing analysis and reports
-├── sdc/                   Timing constraints and timing collateral
-├── syn/                   Synthesis setup and evidence
-├── research/              Source research and external references
-├── verification/          Exactly five direct categories
-│   ├── docs/              Flat folder for plans, reports, and documentation
-│   ├── tests/             Reusable testcase sources and generators
-│   ├── models/            Independent reference models
-│   ├── env/               Testbench, BFMs, scripts, and configuration
-│   └── sim/               Isolated runs and preserved run archives
-├── review/
-│   ├── reference/         Supporting review evidence
-│   └── *.md               One Markdown report per review step
-└── archive/               Historical source snapshots and inactive collateral
-~~~
+- Configurable data width and power-of-two depth. The defaults are 32 bits and 8 entries.
+- Show-ahead reads, full and empty flags, programmable occupancy thresholds, and overflow and underflow pulses.
+- A choice of synchronizer cell (bypass, two flip-flop cells, or a 2-, 3- or 4-stage cell) and of RTL array or SRAM macro storage. The simulation branch of the cell models metastability.
+- Hardware reset in each clock domain and a coordinated software reset to flush the FIFO. Writes and reads are blocked during the reset sequence, and `o_rd_blk` reports the read block to the user.
 
-000_Common is a shared-library exception and does not use this per-IP layout. Existing self-contained simulation workspaces remain atomic under verification/sim/ where moving their internal files would invalidate recorded run inputs or relative-path assumptions. formal/ is used when a standalone formal environment can be separated safely; otherwise formal collateral remains inside that self-contained verification package.
+## 2. Block diagram
 
-## Tổng quan IP và trạng thái
+![AsyncGrayFIFO block diagram showing the write module, read module, FIFO array, and the Gray-pointer and software-reset handshake paths](spec/figures/afifo_block_diagram.svg)
 
-Asynchronous first-in, first-out (FIFO) buffer with Gray-pointer clock-domain crossing (CDC), coordinated reset, thresholds, and optional memory macro.
+[Editable draw.io diagram](spec/figures/afifo_block_diagram.drawio) · [Architecture in the design specification](spec/AsyncGrayFIFO_Design_Specification.md#52-block-diagram)
 
-**Trạng thái:** Inventory: 5 RTL source file(s), 2 specification/reference artifact(s), and 0 verification file(s) are present. Functional, lint, CDC/RDC, formal, and synthesis status was not rerun or re-certified by this directory reorganization.
+## 3. Verification status
 
-## Cấu trúc thư mục chuẩn
+- **Verilator regression.** 161/161 simulations passed across 4 cell types, 2 storage types, 2 define branches and 6 depth variants. Raw coverage reached 100% line, 99.45% branch, 95.13% expression and 93.78% toggle, with no exclusions. [Regression and coverage](verification/sim/docs/verification_report.md)
+- **Reset.** Illegal state codes forced on both software-reset FSMs return to RUN in all 22 block configurations. BUG-001, a testbench sampling defect, is closed. [Bug report](verification/sim/docs/bug_report.md)
+- **Timing goal.** 20 generic gate levels per clock; no frequency target is specified. The default configuration measured 13 levels, and the 64-entry configuration measured 25 levels, accepted by DEC-051. Physical timing sign-off requires STA. [Design specification, Section 13](spec/AsyncGrayFIFO_Design_Specification.md#13-performance-power-and-area)
 
-~~~text
-<IP>/
-├── README.md             Mô tả IP và trạng thái có bằng chứng
-├── LICENSE               Điều khoản sử dụng và thông báo nguồn
-├── spec/
-│   ├── README.md          Chỉ mục đặc tả, thanh ghi và hình vẽ chính
-│   └── spec/figures/           Sơ đồ khối, waveform và hình của đặc tả
-├── rtl/                   RTL tổng hợp được; filelist duy nhất là filelist.f
-├── lint/                  Cấu hình lint và bằng chứng lint
-├── cdc/                   Phân tích và báo cáo crossing clock domain
-├── rdc/                   Phân tích và báo cáo crossing reset domain
-├── sdc/                   Ràng buộc và tài liệu timing
-├── syn/                   Cấu hình và bằng chứng synthesis
-├── research/              Nghiên cứu nguồn và tài liệu tham khảo
-├── verification/          Đúng năm loại thư mục trực tiếp
-│   ├── docs/              Thư mục phẳng chứa plan, report và tài liệu
-│   ├── tests/             Testcase và script sinh testcase
-│   ├── models/            Reference model độc lập
-│   ├── env/               Testbench, BFM, script và cấu hình
-│   └── sim/               Run mô phỏng và archive được giữ lại
-├── review/
-│   ├── reference/         Bằng chứng hỗ trợ review
-│   └── *.md               Mỗi bước review có một report Markdown
-└── archive/               Snapshot RTL cũ và tài liệu không còn hoạt động
-~~~
+## 4. RTL and simulation
 
+The top module is `m_vlsit_afifo_top`. Use [`rtl/filelist.f`](rtl/filelist.f) for the design sources. The synchronizer cell wrapper, the SRAM macro wrapper and the library cells come from the parent repository’s `000_Common` directory.
+
+With the Verilator executable and a compatible C++ compiler on `PATH`, run a traffic test and the FSM fault test from `verification/sim/`. Each run writes a new folder under `runs/`.
+
+```text
+python scripts/run_verilator.py --config base --test t_reset_traffic --seed 1 --synthesis
+python scripts/run_verilator.py --config base --fsm-state-fault --test t_fsm_state_fault --seed 1 --synthesis
+```
+
+| Path | Contents |
+|---|---|
+| [`spec/`](spec/README.md) | Design specification, diagrams, and waveforms |
+| [`rtl/`](rtl/filelist.f) | Synthesizable RTL and design filelist |
+| [`verification/`](verification/docs/verificationREADME.md) | Verification plans and supporting documentation |
+| [`verification/sim/`](verification/sim/README.md) | Verilator testbench, reference model, testcases, and verification reports |
+
+## 5. Tổng quan
+
+AsyncGrayFIFO truyền dữ liệu đúng thứ tự giữa hai clock ghi và đọc không liên quan. Con trỏ ghi và đọc đi qua miền clock dưới dạng mã Gray qua bộ đồng bộ cấu hình được. IP hỗ trợ độ rộng và độ sâu lũy thừa của 2 cấu hình được, đọc show-ahead, ngưỡng mức đầy, nhiều loại cell đồng bộ và bộ nhớ dạng mảng RTL hoặc macro SRAM. Software reset xóa FIFO, chặn ghi và đọc trong lúc reset và báo trạng thái chặn đọc qua `o_rd_blk`.
+
+[Đặc tả thiết kế](spec/AsyncGrayFIFO_Design_Specification.md) · [Báo cáo lỗi](verification/sim/docs/bug_report.md) · [Báo cáo regression và coverage](verification/sim/docs/verification_report.md)

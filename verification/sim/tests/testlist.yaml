@@ -1,0 +1,118 @@
+{
+  "campaign": "asyncgrayfifo-verilator",
+  "seed_sets": {
+    "directed": [
+      1
+    ],
+    "metastability": [
+      1,
+      17,
+      101
+    ]
+  },
+  "waveform_required": [
+    "t_reset_traffic",
+    "t_clock_stream",
+    "t_boundaries",
+    "t_meta_reset",
+    "t_memory",
+    "t_reset_interrupt",
+    "t_cell",
+    "t_reset_startup",
+    "t_flag_overlap",
+    "t_meta_cell"
+  ],
+  "tests": [
+    {
+      "id": "t_reset_traffic",
+      "implemented": true,
+      "tiers": [
+        "smoke",
+        "nightly",
+        "full"
+      ],
+      "scope": "combined block test"
+    },
+    {
+      "id": "t_clock_stream",
+      "implemented": true,
+      "tiers": [
+        "nightly",
+        "full"
+      ],
+      "scope": "independent clocks and deterministic traffic"
+    },
+    {
+      "id": "t_boundaries",
+      "implemented": true,
+      "tiers": [
+        "smoke",
+        "nightly",
+        "full"
+      ],
+      "scope": "overflow, underflow, wrap and static thresholds"
+    },
+    {
+      "id": "t_meta_reset",
+      "implemented": true,
+      "tiers": [
+        "nightly",
+        "full"
+      ],
+      "scope": "flush and traffic, dedicated aperture assertion coverage pending"
+    },
+    {
+      "id": "t_memory",
+      "implemented": true,
+      "tiers": [
+        "nightly",
+        "full"
+      ],
+      "scope": "block-level array and macro traffic plus standalone same-edge collision fixture"
+    },
+    {
+      "id": "t_reset_interrupt",
+      "implemented": true,
+      "tiers": [
+        "nightly",
+        "full"
+      ],
+      "scope": "hardware reset during flush and request reassertion in REL"
+    },
+    {
+      "id": "t_cell",
+      "implemented": true,
+      "tiers": [
+        "full"
+      ],
+      "scope": "standalone reset/set, bypass and exact latency fixture"
+    },
+    {
+      "id": "t_reset_startup",
+      "implemented": true,
+      "tiers": [
+        "smoke",
+        "nightly",
+        "full"
+      ],
+      "scope": "startup defaults and post-reset data"
+    },
+    {
+      "id": "t_flag_overlap",
+      "implemented": true,
+      "tiers": [
+        "nightly",
+        "full"
+      ],
+      "scope": "independent flags during flush"
+    },
+    {
+      "id": "t_meta_cell",
+      "implemented": true,
+      "tiers": [
+        "full"
+      ],
+      "scope": "standalone nominal and delayed capture fixture"
+    }
+  ]
+}

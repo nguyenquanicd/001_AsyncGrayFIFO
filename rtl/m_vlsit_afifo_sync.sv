@@ -1,9 +1,9 @@
 /*
- * Project      : VLSIT Common RTL library
- * Author       : Nguyen Quan and Claude Sonnet 5.5 (user)
+ * Project      : VLSIT Q3OPENIP
+ * Author       : Nguyen Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-10-22
+ * Date         : 2026-12-17
  * Description  : Synchronizer of the asynchronous Gray FIFO for a vector of PARA_AFIFO_SYNC_W
  *                bits. It instantiates one technology cell wrapper m_vlsit_afifo_cell_sync per bit
  *                and nothing else: the cell option PARA_AFIFO_CELL_TYPE (bypass, two D flip-flop

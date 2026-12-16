@@ -1,9 +1,9 @@
 /*
- * Project      : VLSIT Common RTL library
- * Author       : Nguyen Quan and Claude Sonnet 5.5 (user)
+ * Project      : VLSIT Q3OPENIP
+ * Author       : Nguyen Quan and Claude (user)
  * AI Flow      : VLSIT RTL Generator AI Automation Flow
  * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
- * Date         : 2026-10-22
+ * Date         : 2026-12-17
  * Description  : Read side of the asynchronous Gray FIFO (read clock domain). It holds the binary
  *                and Gray read pointer, the empty and empty-threshold flags, the underflow pulse,
  *                the memory read address output (address of the next read pointer, show-ahead),
@@ -12,6 +12,10 @@
  *                synchronized request is 1 reads are blocked and o_empty is 1; the FSM resets the
  *                read pointer first and then raises the acknowledge. The read side is released
  *                first, when the request is 0 and the synchronized write pointer is 0.
+ *                o_rd_blk is the read block term, exported for the user (DEC-049).
+ *                HIE-02 note (R-011): HIE-02 applies to the design top only. This module
+ *                holds the read-side logic and instances of m_vlsit_afifo_sync, which
+ *                keeps the synchronizer cells in their own wrapper (CLK-02, HIE-07).
  */
 `timescale 1ns/1ps
 
@@ -206,9 +210,9 @@ module m_vlsit_afifo_rd #(
 
   // Synchronizer of the write Gray pointer (CDC-001), reset to the Gray value 0.
   m_vlsit_afifo_sync #(
-    .PARA_AFIFO_SYNC_W        (LPARA_PTR_W),
-    .PARA_AFIFO_SYNC_RST_VAL  (32'd0),
-    .PARA_AFIFO_CELL_TYPE         (PARA_AFIFO_CELL_TYPE)
+    .PARA_AFIFO_SYNC_W       (LPARA_PTR_W),
+    .PARA_AFIFO_SYNC_RST_VAL (32'd0),
+    .PARA_AFIFO_CELL_TYPE    (PARA_AFIFO_CELL_TYPE)
   ) u_sync_wr_gray (
     .i_clk_dst   (i_clk_rd),
     .i_rst_n_dst (i_rst_n_rd),
@@ -218,9 +222,9 @@ module m_vlsit_afifo_rd #(
 
   // Synchronizer of the software reset request (CDC-005), one bit, reset to 0.
   m_vlsit_afifo_sync #(
-    .PARA_AFIFO_SYNC_W        (32'd1),
-    .PARA_AFIFO_SYNC_RST_VAL  (32'd0),
-    .PARA_AFIFO_CELL_TYPE         (PARA_AFIFO_CELL_TYPE)
+    .PARA_AFIFO_SYNC_W       (32'd1),
+    .PARA_AFIFO_SYNC_RST_VAL (32'd0),
+    .PARA_AFIFO_CELL_TYPE    (PARA_AFIFO_CELL_TYPE)
   ) u_sync_req (
     .i_clk_dst   (i_clk_rd),
     .i_rst_n_dst (i_rst_n_rd),

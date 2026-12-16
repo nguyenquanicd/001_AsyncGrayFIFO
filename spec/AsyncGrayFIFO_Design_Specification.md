@@ -14,7 +14,7 @@ csr_spec: "N/A (no software-visible registers, DEC-003 closed)"
 
 > **Purpose:** Normative design contract for architecture, RTL, verification, DFT, and physical integration of this IP.
 >
-> **Status of this draft:** All design decisions DEC-001 to DEC-047 are closed (Section 20.2). No `(DEC-xxx)` reference marks an open point; the references show where a decision acts. DEC-025 to DEC-036 belong to the **software reset** (FEAT-012, Section 10.7): the requester chose the active-low input `i_rst_n_sw` and accepted the author's proposals for the other eleven points. The few values chosen by the author on the requester's delegation or as a proposal accepted by the requester are recorded in Section 20.2 (for example the plusarg names, the default seed, the example cell and macro models). Section 20.3 lists the open decisions: none.
+> **Status of this draft:** All design decisions DEC-001 to DEC-052 are closed (Section 20.2). No `(DEC-xxx)` reference marks an open point; the references show where a decision acts. DEC-025 to DEC-036 belong to the **software reset** (FEAT-012, Section 10.7): the requester chose the active-low input `i_rst_n_sw` and accepted the author's proposals for the other eleven points. The few values chosen by the author on the requester's delegation or as a proposal accepted by the requester are recorded in Section 20.2 (for example the plusarg names, the default seed, the example cell and macro models). Section 20.3 lists the open decisions: none.
 >
 > Requirement terms: **shall** = mandatory and testable; **should** = recommended; **may** = optional.
 
@@ -93,7 +93,7 @@ The IP transfers a stream of data words from a **write clock domain** to an unre
 | FEAT-009 | Synchronizer metastability simulation model | Required deliverable (simulation branch of the cell wrapper `m_vlsit_afifo_cell_sync`) | Simulation | REQ-VER-001 |
 | FEAT-010 | SRAM macro model `VLSIT_CELL_SRAM_1W1R` (synthesizable RTL stand-in of the library macro) | Required deliverable | `PARA_AFIFO_MEM_USE_MACRO` = 1 | REQ-VER-002 |
 | FEAT-011 | Example technology cell models (simulation) | Required deliverable | Always present | REQ-VER-003 |
-| FEAT-012 | Software reset with a four-phase handshake between the two domains | Required | Always present | REQ-SRST-001..018 |
+| FEAT-012 | Software reset with a four-phase handshake between the two domains | Required | Always present | REQ-SRST-001..019 |
 
 ### 1.4 Real-world applications of the features
 
@@ -110,7 +110,7 @@ The IP transfers a stream of data words from a **write clock domain** to an unre
 | FEAT-009 | Pre-silicon clock-domain-crossing verification of any block that uses the FIFO | A model that makes the first synchronizer flop take the old or the new value at random, so a design that works only with an ideal synchronizer fails in simulation | At least 3 random seeds per test, aperture window of 10 percent of the clock period | The bug is first found in silicon, where it appears as a rare data error | REQ-VER-001 | User confirmed 2026-11-02 (ASM-007) |
 | FEAT-010 | FPGA prototype and RTL simulation of a design whose final SRAM comes from the foundry | A synthesizable stand-in with the same ports and timing as the library macro, so tests run before the macro exists | One write port and one read port, 1 cycle read latency, depth up to 2048 | Simulation of the macro branch is impossible, and the first test of it happens late | REQ-VER-002 | User confirmed 2026-11-02 (ASM-007) |
 | FEAT-011 | Integration team that has to choose the synchronizer cell option for its technology library | Example models show what each option (2, 3 or 4 flops) looks like in simulation | 5 cell options, 1 to 4 flops per option | The team maps the option to a wrong library cell and finds it at netlist simulation | REQ-VER-003 | User confirmed 2026-11-02 (ASM-007) |
-| FEAT-012 | Recovery of a video or radar stream path after a frame error without resetting the whole SoC | Both sides of the FIFO return to empty together, with an acknowledgement, so no stale word is read in the next frame | Four-phase request and acknowledge completed in about 10 cycles of the slower clock | A one-sided clear leaves stale pointers and the next frame is shifted by some words | REQ-SRST-001..018 | User confirmed 2026-11-02 (ASM-007) |
+| FEAT-012 | Recovery of a video or radar stream path after a frame error without resetting the whole SoC | Both sides of the FIFO return to empty together, with an acknowledgement, so no stale word is read in the next frame | Four-phase request and acknowledge completed in about 10 cycles of the slower clock | A one-sided clear leaves stale pointers and the next frame is shifted by some words | REQ-SRST-001..019 | User confirmed 2026-11-02 (ASM-007) |
 
 ## 2. Normative references and precedence
 
@@ -193,6 +193,7 @@ Naming of modules, ports, signals, and parameters follows REF-003 Section 2 with
 | REQ-SRST-016 | If `i_rst_n_sw` = 0 is seen again while the write FSM is in REL, writes shall stay blocked and a new sequence shall start when the FSM is back in RUN (DEC-032). | Architecture | All | SIM |
 | REQ-SRST-017 | During the software reset: `o_full` shall be 1 while the write side is blocked (DEC-027); a blocked write or read shall not raise `o_overflow` or `o_underflow` (DEC-028); `o_full_thr` and `o_empty_thr` shall take the values of an empty FIFO (DEC-029). | Architecture | All | SIM |
 | REQ-SRST-018 | The output `o_sw_rst_busy` shall be the output of a dedicated flip-flop `reg_sw_rst_busy` of `m_vlsit_afifo_wr`, with no combinational logic between the flop and the port. It shall be set at the write-clock edge where the write reset FSM leaves RUN (the first edge at which the FSM takes the request) and cleared at the write-clock edge where it returns to RUN. It shall therefore be 1 in the states REQ, PTR, HOLD, and REL and 0 in RUN, at every write-clock edge, independently of the level of `i_rst_n_sw` and of the state of the read reset FSM. It shall be 0 after the hardware reset `i_rst_n_wr` (asynchronous clear). The write block is `wr_blk` = `o_sw_rst_busy` OR (`i_rst_n_sw` = 0). | Requester | All | SIM, FRM, INS |
+| REQ-SRST-019 | The IP shall provide the output `o_rd_blk` in the read clock domain, equal to the read block term `rd_blk` = (read reset FSM not in RUN) OR (synchronized request = 1), with zero latency from these two conditions. It is additive: an instance may leave it open (DEC-049). | Requester (DEC-049) | All | SIM, INS |
 | REQ-RTL-001 | The RTL shall comply with REF-003. Technology cells and memory macros shall appear only in the dedicated wrappers `m_vlsit_afifo_cell_sync` and `m_vlsit_afifo_ram_macro`. | REF-003 | All | LNT, INS |
 | REQ-RTL-002 | The synthesis, lint, CDC, formal, and equivalence flows shall define the macro `VLSIT_SYNTHESIS`. In the branch selected by this macro, `m_vlsit_afifo_cell_sync` contains only instances of the library cells and follows REF-003. The branch of this module without the macro is simulation-only and is excluded from REF-003 (DEC-001, DEC-021). `m_vlsit_afifo_sync` and `m_vlsit_afifo_ram_macro` have a single branch and follow REF-003 in every flow (DEC-039, DEC-043). A simulation that defines `VLSIT_SYNTHESIS` runs the synthesizable branches. | Requester (DEC-021) | All | LNT, INS |
 | REQ-RTL-003 | The instance of every technology library cell and memory macro shall be named `u_dont_touch_FUNC` (rule R-028, REF-003 NAM-09): `u_dont_touch_dff_0`, `u_dont_touch_dff_1`, `u_dont_touch_sync2ff`, `u_dont_touch_sync3ff`, `u_dont_touch_sync4ff`, `u_dont_touch_sram`. Instances of design modules keep `u_FUNC`. | Requester | All | LNT, INS |
@@ -201,6 +202,7 @@ Naming of modules, ports, signals, and parameters follows REF-003 Section 2 with
 | REQ-VER-003 | Example technology cell models shall be delivered as **synthesizable RTL**, one module per file, in the folder `000_Common/rtl_cells`, as stand-ins for the library cells, so that the synthesis branch of the cell wrapper can be simulated and synthesized with `VLSIT_SYNTHESIS` defined: `VLSIT_CELL_SYNC_DFF_RN`, `VLSIT_CELL_SYNC_DFF_SN` (one flop), `VLSIT_CELL_SYNC_2FF_RN`, `VLSIT_CELL_SYNC_2FF_SN`, `VLSIT_CELL_SYNC_3FF_RN`, `VLSIT_CELL_SYNC_3FF_SN`, `VLSIT_CELL_SYNC_4FF_RN`, `VLSIT_CELL_SYNC_4FF_SN` (a 2-, 3- or 4-flop synchronizer in one cell); the suffix RN means asynchronous active-low reset to 0 and SN asynchronous active-low set to 1. Each model shall follow REF-003 except the names: the module and pin names keep the usual style of a library cell, `CK`, `RN` (RN cells) or `SN` (SN cells), `D`, `Q` (DEC-040, DEC-042). In the branch without the macro, `m_vlsit_afifo_cell_sync` contains one behavioral model per `PARA_AFIFO_CELL_TYPE` option with the same function and the same number of stages as the cells of the synthesis branch, including the metastability model of REQ-VER-001 for the options 1 to 4. The models shall be replaced by the real library cells when available (DEC-011, DEC-037). | Requester | CFG-CELL | SIM, LNT, SYN |
 | REQ-PERF-001 | N/A: no throughput or latency target is specified (DEC-016); none shall be assumed. The architectural latencies are given in Section 10.3. | - | All | SIM |
 | REQ-PPA-001 | N/A: no frequency, area, or power target is specified (DEC-015); none shall be assumed. | - | All | STA |
+| REQ-PPA-002 | Every register-to-register and register-to-output stage of CLK-WR and CLK-RD should stay within the combinational depth goal of Section 13.1 (FREQ-001, FREQ-002), measured in generic gate levels. A stage over the goal shall have a decision in Section 13.2 (DEC-050, DEC-051). | Requester (DEC-050) | All | INS (depth measurement) |
 | REQ-DFT-001 | DFT is not applicable to this IP. It shall have no DFT port and no test hook (DEC-003). | Requester | All | INS |
 | REQ-PD-001 | The constraint contract of Section 17 shall be delivered with the IP. The numeric bounds of the crossings are in Section 17.1.3 (DEC-017). | REF-003 SCP-02 | All | STA |
 
@@ -237,9 +239,9 @@ Fixed trade-offs: pessimistic flags (full and empty may be late to deassert, nev
 
 ### 5.2 Block diagram
 
-![Block diagram of the asynchronous Gray FIFO: write side, read side and storage in the top frame (diagram spec: figures/afifo_diagram_spec.json). The Gray pointers and the software reset handshake cross through synchronizers inside the write and read modules](figures/afifo_block_diagram.svg)
+![Block diagram of the asynchronous Gray FIFO: write side, read side and storage in the top frame (diagram spec: figures/afifo_block_diagram.json). The Gray pointers and the software reset handshake cross through synchronizers inside the write and read modules](figures/afifo_block_diagram.svg)
 
-*Figure 5-1. Block diagram of the asynchronous Gray FIFO: write side, read side and storage in the top frame (diagram spec: figures/afifo_diagram_spec.json). The Gray pointers and the software reset handshake cross through synchronizers inside the write and read modules. Source: `figures/afifo_block_diagram.drawio` (draw.io, VLSIT library, drawn by `vlsit_spec_diagram.py`). The frame is the top module, the blocks are its instances, each connector is one interface with its mnemonic, and the two tables under the diagram in the source file describe the blocks and the interfaces.*
+*Figure 5-1. Block diagram of the asynchronous Gray FIFO: write side, read side and storage in the top frame (diagram spec: figures/afifo_block_diagram.json). The Gray pointers and the software reset handshake cross through synchronizers inside the write and read modules. Source: `figures/afifo_block_diagram.drawio` (draw.io, VLSIT library, drawn by `vlsit_spec_diagram.py`). The frame is the top module, the blocks are its instances, each connector is one interface with its mnemonic, and the second page of the source file (`BLOCK_INFORMATION`) holds the block-function and interface tables; the read interface RDI lists `o_rd_blk` (DEC-049).*
 
 ### 5.3 Transaction and dataflow
 
@@ -409,7 +411,7 @@ There is no external protocol. The write and read interfaces are enable-based:
 | Read with data | `i_rd_en` = 1 and empty = 0: pointer advances | - | Accept | REQ-FUNC-005 |
 | Read while empty | `i_rd_en` = 1 and empty = 1 | Underflow | Reject, raise underflow | REQ-ERR-002 |
 | Simultaneous write and read | Allowed, different clock domains | - | Independent | REQ-FUNC-001 |
-| Software reset | `i_rst_n_sw` = 0 (level, one cycle or more) | - | Four-phase handshake, both interfaces blocked, pointers reset (Section 10.7) | REQ-SRST-001..018 |
+| Software reset | `i_rst_n_sw` = 0 (level, one cycle or more) | - | Four-phase handshake, both interfaces blocked, pointers reset (Section 10.7) | REQ-SRST-001..019 |
 | Write or read during the software reset | `i_wr_en` or `i_rd_en` = 1 | Blocked access | Not accepted, no error pulse (DEC-028) | REQ-SRST-003, REQ-SRST-008, REQ-SRST-017 |
 
 Sampling edge: rising edge of the domain clock. The input data stability requirement (hold of `i_wr_data` after the accepting edge) is none: the data is captured at the accepting edge.
@@ -504,14 +506,18 @@ All hardware data are unsigned 4-state logic vectors (REF-003 TYP-01). No signed
 
 ### 10.1 Modes and state transitions
 
-The FIFO has no mode register. Its state is the pair of pointers.
+The FIFO has no mode register. Its state is the pair of pointers. The modes below are the observable states of that pair: `MODE_EMPTY` (empty), `MODE_PARTIAL` (between empty and full), `MODE_FULL` (full), `MODE_SW_RST` (software reset in progress). Figure 10-1 draws them; the software reset FSMs that implement `MODE_SW_RST` are in Section 10.7.2.
+
+![Observable modes of the FIFO: empty, partial, full and software reset](figures/afifo_modes.svg)
+
+*Figure 10-1. Observable modes of the FIFO. Source: `figures/afifo_modes.drawio` (FSM spec `figures/afifo_modes.json`); the CONDITION_MAPPING page gives the exact condition of every label (DEC-052).*
 
 | Mode/state | Entry condition | Behavior | Exit condition | Outputs / side effects |
 |---|---|---|---|---|
-| Empty | Reset, or all words read | `o_empty` = 1, reads rejected | A write seen by the read domain | `o_underflow` on a read request |
-| Partial | Between empty and full | Reads and writes accepted | Last word read, or last free entry written | - |
-| Full | All entries used (write view) | `o_full` = 1, writes rejected | A read seen by the write domain | `o_overflow` on a write request |
-| Software reset | `i_rst_n_sw` = 0 with the write FSM in RUN | Both interfaces blocked, `o_empty` = 1, pointers reset by the handshake (Section 10.7) | Both reset FSMs back in RUN (read side first) | `o_sw_rst_busy` (DEC-026) |
+| `MODE_EMPTY` | Reset, or all words read | `o_empty` = 1, reads rejected | A write seen by the read domain | `o_underflow` on a read request |
+| `MODE_PARTIAL` | Between empty and full | Reads and writes accepted | Last word read, or last free entry written | - |
+| `MODE_FULL` | All entries used (write view) | `o_full` = 1, writes rejected | A read seen by the write domain | `o_overflow` on a write request |
+| `MODE_SW_RST` | `i_rst_n_sw` = 0 with the write FSM in RUN | Both interfaces blocked, `o_empty` = 1, pointers reset by the handshake (Section 10.7) | Both reset FSMs back in RUN (read side first) | `o_sw_rst_busy` (DEC-026) |
 
 ### 10.2 Operations
 
@@ -543,31 +549,31 @@ read request  : accepted from the cycle after o_empty = 0
 
 `o_rd_data` is the storage output register; the read module gives the next-pointer address, so after an accepted read at edge R it shows the next word after R.
 
-**Waveform plan (rule R-024).** The figures of 10.6 and 10.7.4 are drawn from simulation of the RTL and of the protocol prototype (Section 10.6.6), not from WaveJSON. They were made before rule R-017 required WaveDrom (2026-10-30), so each is marked `R-017 exempt`: its source is the simulation (`figures/waveforms/proto`), not a `.json` file. The user confirmation of each figure is not recorded because the figures predate rule R-024.
+**Waveform plan (rule R-024).** The figures of 10.6 and 10.7.4 come from simulation of the RTL and of the protocol prototype (Section 10.6.6). Since 2026-12-17 each figure has a WaveJSON source beside its SVG, written from the simulation VCD by `figures/waveforms/proto`, and the SVG is drawn from that WaveJSON (DEC-052). The user confirmation of each figure is not recorded because the figures predate rule R-024.
 
 | Waveform ID | Function / operation | Scenario (success / error / corner) | Signals shown | Figure | Confirmed by user |
 |---|---|---|---|---|---|
-| WF-001 | RTL array, overview: four writes fill the FIFO, an overflow, reads empty it, an underflow (OP-001, OP-002, OP-003, OP-004) | success and error | write and read interface, flags, pointers | figures/waveforms/fifo_rtl_array_1_overview.svg R-017 exempt | not recorded |
-| WF-002 | RTL array, write to an empty FIFO until `o_empty` falls (OP-001, OP-002) | success | write and read interface, flags, pointers | figures/waveforms/fifo_rtl_array_2_write_to_empty_fall.svg R-017 exempt | not recorded |
-| WF-003 | RTL array, a write to an empty FIFO while the read side waits (OP-001, OP-002) | corner | write and read interface, flags, pointers | figures/waveforms/fifo_rtl_array_3_read_during_write.svg R-017 exempt | not recorded |
-| WF-004 | SRAM macro, overview with overflow and underflow (OP-001, OP-002, OP-003, OP-004) | success and error | write and read interface, flags, pointers | figures/waveforms/fifo_sram_macro_1_overview.svg R-017 exempt | not recorded |
-| WF-005 | SRAM macro, write to an empty FIFO until `o_empty` falls (OP-001, OP-002) | success | write and read interface, flags, pointers | figures/waveforms/fifo_sram_macro_2_write_to_empty_fall.svg R-017 exempt | not recorded |
-| WF-006 | SRAM macro, a write to an empty FIFO while the read side waits (OP-001, OP-002) | corner | write and read interface, flags, pointers | figures/waveforms/fifo_sram_macro_3_read_during_write.svg R-017 exempt | not recorded |
-| WF-007 | Metastability model, S = 2 (REQ-VER-001) | corner | write and read interface, flags, pointers | figures/waveforms/meta_model_S2.svg R-017 exempt | not recorded |
-| WF-008 | Metastability model, S = 3 (REQ-VER-001) | corner | write and read interface, flags, pointers | figures/waveforms/meta_model_S3.svg R-017 exempt | not recorded |
-| WF-009 | Back-to-back writes and reads, RTL array (OP-001, OP-002) | corner (back-to-back) | write and read interface, flags, pointers | figures/waveforms/fifo_rtl_array_4_back_to_back.svg R-017 exempt | not recorded |
-| WF-010 | Back-to-back, RTL array, zoom (OP-001, OP-002) | corner (back-to-back) | write and read interface, flags, pointers | figures/waveforms/fifo_rtl_array_5_back_to_back_zoom.svg R-017 exempt | not recorded |
-| WF-011 | Back-to-back writes and reads, SRAM macro (OP-001, OP-002) | corner (back-to-back) | write and read interface, flags, pointers | figures/waveforms/fifo_sram_macro_4_back_to_back.svg R-017 exempt | not recorded |
-| WF-012 | Back-to-back, SRAM macro, zoom (OP-001, OP-002) | corner (back-to-back) | write and read interface, flags, pointers | figures/waveforms/fifo_sram_macro_5_back_to_back_zoom.svg R-017 exempt | not recorded |
-| WF-013 | Software reset, overview of the main sequence (OP-005) | success | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_1_overview.svg R-017 exempt | not recorded |
-| WF-014 | Software reset, request and read-side reset (OP-005) | success | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_1a_request_and_read_reset.svg R-017 exempt | not recorded |
-| WF-015 | Software reset, release order (OP-005) | success | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_1b_release_order.svg R-017 exempt | not recorded |
-| WF-016 | Software reset, flag recovery (OP-005) | success | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_1c_flag_recovery.svg R-017 exempt | not recorded |
-| WF-017 | Software reset by a one-cycle pulse on a full FIFO with overflow (OP-003, OP-005) | error and corner | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_2_short_pulse_full_fifo.svg R-017 exempt | not recorded |
-| WF-018 | Software reset asserted again while the write FSM is in REL (OP-005) | corner | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_3_reassert_in_rel.svg R-017 exempt | not recorded |
-| WF-019 | Hardware reset in the middle of a software reset sequence (OP-005) | corner | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_4_hardware_reset_during_sequence.svg R-017 exempt | not recorded |
-| WF-020 | `o_sw_rst_busy` follows the write FSM (OP-005) | success | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_5_busy_vs_state.svg R-017 exempt | not recorded |
-| WF-021 | `o_sw_rst_busy` between two sequences (OP-005) | corner | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_6_busy_between_sequences.svg R-017 exempt | not recorded |
+| WF-001 | RTL array, overview: four writes fill the FIFO, an overflow, reads empty it, an underflow (OP-001, OP-002, OP-003, OP-004) | success and error | write and read interface, flags, pointers | figures/waveforms/fifo_rtl_array_1_overview.svg | not recorded |
+| WF-002 | RTL array, write to an empty FIFO until `o_empty` falls (OP-001, OP-002) | success | write and read interface, flags, pointers | figures/waveforms/fifo_rtl_array_2_write_to_empty_fall.svg | not recorded |
+| WF-003 | RTL array, a write to an empty FIFO while the read side waits (OP-001, OP-002) | corner | write and read interface, flags, pointers | figures/waveforms/fifo_rtl_array_3_read_during_write.svg | not recorded |
+| WF-004 | SRAM macro, overview with overflow and underflow (OP-001, OP-002, OP-003, OP-004) | success and error | write and read interface, flags, pointers | figures/waveforms/fifo_sram_macro_1_overview.svg | not recorded |
+| WF-005 | SRAM macro, write to an empty FIFO until `o_empty` falls (OP-001, OP-002) | success | write and read interface, flags, pointers | figures/waveforms/fifo_sram_macro_2_write_to_empty_fall.svg | not recorded |
+| WF-006 | SRAM macro, a write to an empty FIFO while the read side waits (OP-001, OP-002) | corner | write and read interface, flags, pointers | figures/waveforms/fifo_sram_macro_3_read_during_write.svg | not recorded |
+| WF-007 | Metastability model, S = 2 (REQ-VER-001) | corner | write and read interface, flags, pointers | figures/waveforms/meta_model_S2.svg | not recorded |
+| WF-008 | Metastability model, S = 3 (REQ-VER-001) | corner | write and read interface, flags, pointers | figures/waveforms/meta_model_S3.svg | not recorded |
+| WF-009 | Back-to-back writes and reads, RTL array (OP-001, OP-002) | corner (back-to-back) | write and read interface, flags, pointers | figures/waveforms/fifo_rtl_array_4_back_to_back.svg | not recorded |
+| WF-010 | Back-to-back, RTL array, zoom (OP-001, OP-002) | corner (back-to-back) | write and read interface, flags, pointers | figures/waveforms/fifo_rtl_array_5_back_to_back_zoom.svg | not recorded |
+| WF-011 | Back-to-back writes and reads, SRAM macro (OP-001, OP-002) | corner (back-to-back) | write and read interface, flags, pointers | figures/waveforms/fifo_sram_macro_4_back_to_back.svg | not recorded |
+| WF-012 | Back-to-back, SRAM macro, zoom (OP-001, OP-002) | corner (back-to-back) | write and read interface, flags, pointers | figures/waveforms/fifo_sram_macro_5_back_to_back_zoom.svg | not recorded |
+| WF-013 | Software reset, overview of the main sequence (OP-005) | success | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_1_overview.svg | not recorded |
+| WF-014 | Software reset, request and read-side reset (OP-005) | success | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_1a_request_and_read_reset.svg | not recorded |
+| WF-015 | Software reset, release order (OP-005) | success | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_1b_release_order.svg | not recorded |
+| WF-016 | Software reset, flag recovery (OP-005) | success | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_1c_flag_recovery.svg | not recorded |
+| WF-017 | Software reset by a one-cycle pulse on a full FIFO with overflow (OP-003, OP-005) | error and corner | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_2_short_pulse_full_fifo.svg | not recorded |
+| WF-018 | Software reset asserted again while the write FSM is in REL (OP-005) | corner | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_3_reassert_in_rel.svg | not recorded |
+| WF-019 | Hardware reset in the middle of a software reset sequence (OP-005) | corner | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_4_hardware_reset_during_sequence.svg | not recorded |
+| WF-020 | `o_sw_rst_busy` follows the write FSM (OP-005) | success | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_5_busy_vs_state.svg | not recorded |
+| WF-021 | `o_sw_rst_busy` between two sequences (OP-005) | corner | `i_rst_n_sw`, reset FSMs, flags, `o_sw_rst_busy` | figures/waveforms/srst_6_busy_between_sequences.svg | not recorded |
 
 ### 10.4 Arbitration, buffering, and throughput
 
@@ -603,8 +609,8 @@ This section is informative. It shows the behavior required by Sections 5, 6, 10
 | Clocks of 10.6.2 and 10.6.3 | `i_clk_wr` period 10 ns (rising edges at 5 + 10 k ns). `i_clk_rd` period 14 ns (rising edges at 7 + 14 k ns). The edges coincide every 70 ns |
 | Configuration of 10.6.5 | `PARA_AFIFO_DEPTH` = 8, `PARA_AFIFO_DATA_W` = 8, S = 2, both clocks with a period of 10 ns, the read clock 3 ns later than the write clock (rising edges at 5 + 10 k ns and 8 + 10 k ns) |
 | Thresholds | `i_full_thr` = 3 (6 in 10.6.5) and `i_empty_thr` = 1 (static) |
-| Colors | Blue = write domain. Orange = read domain. Green = storage (RTL array or SRAM macro). Violet = model internals. A red bus = unknown value (X) |
-| Red-circled numbers | Event numbers. Each number is explained in the event table next to the figure and drawn as a dashed line through all waveforms |
+| Source and drawing | Every figure is drawn from its WaveJSON source beside the SVG (`figures/waveforms/` + figure name + `.json`, DEC-052), written from the simulation VCD. One WaveJSON cycle is the finest common time step of the window (1 ns in most figures; the head line of each figure gives the step and the window). The metastability figures are sampled every 1 ns, so an edge inside a nanosecond is drawn at the nearest nanosecond. A grey bus = unknown value (X). Group rows separate the write domain, the storage and the read domain |
+| Row `event` | Event numbers. A numbered box starts at the time of the event explained in the event table next to the figure and lasts until the next event |
 | Signal types | `i_wr_en`, `i_rd_en`: level requests (LVL-REQ). `o_full`, `o_empty`, `o_full_thr`, `o_empty_thr`: levels (LVL-STS). `o_overflow`, `o_underflow`: one-cycle pulses (PULSE). See the legend in Section 6.2 |
 | Rows "write accept" and "read accept" | The accept condition of the design: the request is 1, the side is not blocked, and the FIFO is not full (empty). It is a level during the cycle before the edge; the word is taken at the rising edge that ends the cycle |
 
@@ -774,14 +780,15 @@ What the figures show:
 
 #### 10.6.6 Reproduction
 
-Needs `iverilog` and `vvp` (OSS CAD Suite, see the tools README) and Python 3 on the path. The tool `bin` and `lib` directories of the suite shall both be on `PATH`.
+Needs `iverilog` and `vvp` (OSS CAD Suite, see the tools README) and Python 3 on the path. The tool `bin` and `lib` directories of the suite shall both be on `PATH`. `VLSIT_SKILLS` is the folder of the installed VLSIT skills, which holds the WaveJSON renderer.
 
 ~~~bash
 cd figures/waveforms/proto
-python run_waveforms.py ../regen      # simulates the real RTL (4 runs) and the metastability demo, redraws all figures
+python run_waveforms.py ../regen      # simulates the real RTL (4 runs) and the metastability demo, writes the VCDs, WaveJSON, tables.txt
+python wavejson_to_svg.py ../regen "$VLSIT_SKILLS/vlsit-asic-ip-microspec/scripts/vlsit_waveform_svg.py"   # draws every SVG from its WaveJSON
 ~~~
 
-The command writes the same SVG files and `tables.txt` as `figures/waveforms/`. Files in `figures/waveforms/proto`: `tb_fifo_wave.sv` (waveform testbench of the RTL, scenarios 1 and 2, array and macro), `meta_demo.sv` (metastability model and demo), `wavelib.py` (VCD to SVG renderer), `gen_all.py` (figures, event tables, and the synchronism check), `run_waveforms.py` (driver).
+The commands write the same WaveJSON, SVG files and `tables.txt` as `figures/waveforms/`. Files in `figures/waveforms/proto`: `tb_fifo_wave.sv` (waveform testbench of the RTL, scenarios 1 and 2, array and macro), `meta_demo.sv` (metastability model and demo), `wavelib.py` (VCD reader, legacy SVG renderer and WaveJSON writer), `wavejson_to_svg.py` (draws the SVG from each WaveJSON with the horizontal scale of the figure), `gen_all.py` (figures, event tables, and the synchronism check), `run_waveforms.py` (driver).
 
 The waveforms of the software reset are in Section 10.7.4.
 
@@ -801,25 +808,13 @@ The software reset returns the FIFO to the empty state without a hardware reset.
 
 Write reset FSM (CLK-WR) and read reset FSM (CLK-RD):
 
-~~~mermaid
-stateDiagram-v2
-  direction LR
-  [*] --> W_RUN
-  W_RUN --> W_REQ: i_rst_n_sw = 0 / req_wr = 1
-  W_REQ --> W_PTR: ack_sync = 1
-  W_PTR --> W_HOLD: write pointer = 0
-  W_HOLD --> W_REL: i_rst_n_sw = 1 / req_wr = 0
-  W_REL --> W_RUN: ack_sync = 0 and rd_gray_sync = 0
-~~~
+![Write software reset FSM of m_vlsit_afifo_wr](figures/afifo_fsm_srst_wr.svg)
 
-~~~mermaid
-stateDiagram-v2
-  direction LR
-  [*] --> R_RUN
-  R_RUN --> R_RST: req_sync = 1
-  R_RST --> R_ACK: read pointer = 0 / ack_rd = 1
-  R_ACK --> R_RUN: req_sync = 0 and wr_gray_sync = 0 / ack_rd = 0
-~~~
+*Figure 10-2. Write software reset FSM (`m_vlsit_afifo_wr`, CLK-WR). Source: `figures/afifo_fsm_srst_wr.drawio` (FSM spec `figures/afifo_fsm_srst_wr.json`). `flush done` = `!w_ack_s && (w_rgray_s == '0)`; an illegal encoding returns to `ENUM_ST_RUN` (global control G1).*
+
+![Read software reset FSM of m_vlsit_afifo_rd](figures/afifo_fsm_srst_rd.svg)
+
+*Figure 10-3. Read software reset FSM (`m_vlsit_afifo_rd`, CLK-RD). Source: `figures/afifo_fsm_srst_rd.drawio` (FSM spec `figures/afifo_fsm_srst_rd.json`). `release` = `!w_req_s && (w_wgray_s == '0)`; the illegal encoding `2'b11` returns to `ENUM_ST_RUN` (global control G1).*
 
 Block conditions (combinational, zero latency (DEC-030)):
 
@@ -827,6 +822,7 @@ Block conditions (combinational, zero latency (DEC-030)):
 |---|---|
 | `wr_blk` | (write FSM not in RUN) OR (`i_rst_n_sw` = 0), which is `o_sw_rst_busy` OR (`i_rst_n_sw` = 0) |
 | `rd_blk` | (read FSM not in RUN) OR `req_sync` |
+| `o_rd_blk` | Port copy of `rd_blk`, no register (REQ-SRST-019, DEC-049) |
 | Write accepted | `i_wr_en` AND NOT `wr_blk` AND NOT the normal full condition |
 | Read accepted | `i_rd_en` AND NOT `rd_blk` AND NOT the normal empty condition |
 | `o_empty` | `rd_blk` OR the normal empty condition |
@@ -837,29 +833,21 @@ Block conditions (combinational, zero latency (DEC-030)):
 
 The pointers are reset synchronously by the FSMs. The FSM state registers are reset by the hardware resets (`i_rst_n_wr`, `i_rst_n_rd`).
 
+**`o_rd_blk` (DEC-049).** `o_rd_blk` exports the read block term so that a consumer that registers the read data (for example the read stage of an AES-GCM engine) can drop the words it already holds when a software reset flushes the FIFO. It is combinational from the synchronized request and the read FSM state, so it rises in the same read-clock cycle as the forced `o_empty` and falls in the cycle in which the read FSM returns to RUN. It changes no other behavior; an instance that does not need it leaves the port open.
+
+Example 10.7-1 (S = 2, `PARA_AFIFO_CELL_TYPE` = 2, both clocks 10 ns, `i_rst_n_sw` low for one write cycle, 3 words in the FIFO, `i_rd_en` = 1 throughout):
+
+1. Write edge n: `i_rst_n_sw` = 0 is seen; `req_wr` = 1 after edge n.
+2. Second read edge after `req_wr` rose: `req_sync` = 1, so `o_rd_blk` = 1 and `o_empty` = 1 in that cycle; the pending read is not accepted.
+3. Next read edges: the read FSM goes through RST (read pointer to 0) and ACK; `o_rd_blk` stays 1.
+4. After `req_wr` = 0 has crossed and the synchronized write pointer is 0, the read FSM returns to RUN; `o_rd_blk` = 0 from that edge and `o_empty` stays 1 because the FIFO is empty.
+5. Over the whole interval `o_empty` = 1 whenever `o_rd_blk` = 1, and no read is accepted (TEST-026, SVA-008).
+
 Handshake sequence:
 
-~~~mermaid
-sequenceDiagram
-  participant SW as Software
-  participant W as Write domain (FSM, pointer)
-  participant R as Read domain (FSM, pointer)
-  SW->>W: i_rst_n_sw = 0
-  Note over W: writes blocked at once (wr_blk)
-  W->>R: req_wr = 1 (sync, S read edges)
-  Note over R: reads blocked, o_empty = 1
-  R->>R: state RST: read pointer = 0
-  R->>W: ack_rd = 1 (sync, S write edges)
-  W->>W: state PTR: write pointer = 0
-  Note over W: HOLD until i_rst_n_sw = 1
-  SW->>W: i_rst_n_sw = 1
-  W->>R: req_wr = 0 (sync)
-  R->>R: wait req = 0 and wr gray sync = 0
-  Note over R: READ RELEASED FIRST, flags live, empty = 1
-  R->>W: ack_rd = 0 (sync)
-  W->>W: wait ack = 0 and rd gray sync = 0
-  Note over W: WRITE RELEASED LAST, writes unblocked
-~~~
+![Four-phase software reset handshake between the write and read domains](figures/afifo_srst_handshake.svg)
+
+*Figure 10-4. Four-phase software reset handshake. Source: `figures/afifo_srst_handshake.drawio` (sequence spec `figures/afifo_srst_handshake.json`, DEC-052). The read side is released first, the write side last; the exact release conditions are on Figures 10-2 and 10-3.*
 
 #### 10.7.3 Behavior per phase and the flush check
 
@@ -1028,7 +1016,8 @@ Needs `iverilog` and `vvp` with both the `bin` and `lib` directories of the OSS 
 ~~~bash
 cd figures/waveforms/proto
 python run_srst_regress.py                 # regression, 4 scripted scenarios, positive and negative matrices
-python run_srst_waveforms.py ../regen_srst # redraws the figures and event tables of Sections 10.7.4 and 10.7.7
+python run_srst_waveforms.py ../regen_srst # writes the WaveJSON and event tables of Sections 10.7.4 and 10.7.7
+python wavejson_to_svg.py ../regen_srst "$VLSIT_SKILLS/vlsit-asic-ip-microspec/scripts/vlsit_waveform_svg.py"
 ~~~
 
 | Run | Setting | Result |
@@ -1151,11 +1140,31 @@ No PPA or performance target is specified (N/A (DEC-016), DEC-015, DEC-016). Thi
 
 | Metric ID | Metric | Target / limit | Conditions | Measurement method | Hard / goal |
 |---|---|---|---|---|---|
-| PPA-001 | Maximum frequency of CLK-WR and CLK-RD | N/A (not specified) | - | STA with the constraints of Section 17 | - |
+| PPA-001 | Maximum frequency of CLK-WR and CLK-RD | N/A (not specified); combinational depth goal in Section 13.1 | - | STA with the constraints of Section 17 | - |
 | PPA-002 | Area | N/A (not specified) | - | Cell area | - |
 | PPA-003 | Dynamic and leakage power | N/A (not specified) | - | Tool-based estimate | - |
 | PERF-001 | Flag latency across the crossing | S destination edges (flags combinational from the synchronized pointer), up to S+1 edges with the metastability model | Section 10.3 | Simulation | Hard (derived from the architecture) |
 | PERF-002 | Sustained throughput | N/A (not specified) | - | Simulation | - |
+
+### 13.1 Frequency and combinational logic depth targets
+
+No frequency is specified (DEC-015). The user set a technology-independent depth goal on 2026-12-17 (DEC-050). The depth is counted in generic gate levels of the yosys `synth` netlist measured by `vlsit_logic_depth.py` (one level is about one FO4 delay of a 2-input gate); it is an early estimate, not a timing result. The frequency the goal reaches is known only when the FO4 delay of the library corner is known: f is about 1 / (20 x FO4 + clock-to-Q + setup + uncertainty).
+
+| Target ID | Clock domain | Target frequency (period) | Hard / goal | Usable logic time per stage | Maximum combinational depth per register-to-register stage | Input and output logic budget | Technology basis | Source |
+|---|---|---|---|---|---|---|---|---|
+| FREQ-001 | CLK-WR | N/A (not specified, DEC-015) | Goal | N/A (no period) | 20 generic gate levels (about 20 FO4) | `o_full`, `o_full_thr` are combinational outputs: their depth adds to the user logic after the port, so the 20 levels include the IP output logic | Technology-independent, yosys generic gates (ASM-008) | User answer 2026-12-17 (DEC-050) |
+| FREQ-002 | CLK-RD | N/A (not specified, DEC-015) | Goal | N/A (no period) | 20 generic gate levels (about 20 FO4) | `o_empty`, `o_empty_thr`, `o_rd_blk`, `o_rd_data` are combinational outputs; same rule as FREQ-001 | Technology-independent, yosys generic gates (ASM-008) | User answer 2026-12-17 (DEC-050) |
+
+### 13.2 Deep combinational paths and architecture decisions
+
+Measured on 2026-12-17 with `vlsit_logic_depth.py measure` on the synthesis branch (`VLSIT_SYNTHESIS`, `PARA_AFIFO_CELL_TYPE` = 2, RTL array). The tool reports the deepest path of the whole design; for DEPTH >= 8 it is DP-001, so every other path is at most that depth.
+
+| Path ID | Block / function | Start register -> end register | Estimated depth (method) | Target | Decision | Latency or interface impact | Requirement |
+|---|---|---|---|---|---|---|---|
+| DP-001 | `m_vlsit_afifo_wr`: Gray-to-binary of the synchronized read pointer, subtract, compare with `i_full_thr` | last synchronizer flop of `u_sync_rd_gray` -> port `o_full_thr` | DEPTH 8: 13; 16: 17; 32: 19; 64: 25 levels (measured, `vlsit_logic_depth.py`). Grows with log2(DEPTH): XOR chain, carry chain and comparator | FREQ-001 | Meets the goal for DEPTH <= 32. Over the goal for DEPTH >= 64: accepted, no RTL change; the STA of the integration decides (DEC-051) | None (no register added; flag latency of Section 10.3 unchanged) | REQ-FUNC-010, REQ-PPA-002 |
+| DP-002 | `m_vlsit_afifo_rd`: Gray-to-binary of the synchronized write pointer, subtract, compare with `i_empty_thr` | last synchronizer flop of `u_sync_wr_gray` -> port `o_empty_thr` | Same structure as DP-001 (symmetric RTL); bounded by the measured maximum | FREQ-002 | Same as DP-001 (DEC-051) | None | REQ-FUNC-010, REQ-PPA-002 |
+| DP-003 | `m_vlsit_afifo_wr`: full compare, write accept, binary increment, Gray encode | synchronizer flop / `reg_wbin` -> `reg_wgray`, `reg_wbin` | Bounded by the measured maximum (DP-001 is the deepest path reported for DEPTH >= 8) | FREQ-001 | Meets the goal for DEPTH <= 32; covered by DEC-051 above | None | REQ-FUNC-004, REQ-FUNC-006 |
+| DP-004 | `m_vlsit_afifo_rd`: read FSM state, read accept, binary increment, Gray encode | read FSM state / `reg_rbin` -> `reg_rgray`, `reg_rbin` | Deepest path at DEPTH 2: 9 levels (read FSM state -> `w_rgray_nxt`, measured); bounded by DP-001 for DEPTH >= 8 | FREQ-002 | Meets the goal for DEPTH <= 32; covered by DEC-051 above | None | REQ-FUNC-005, REQ-FUNC-006 |
 
 Do not claim timing closure from RTL synthesis alone. The SDC and analysis flow for clocks, I/O delays, uncertainty, exceptions, and corners are linked in Section 17.
 
@@ -1172,6 +1181,7 @@ Project-specific consequences:
 - The flag, the Gray register, and the pointer registers are one-process-per-state elements with separate next-state logic.
 - The software reset FSMs are one-process-per-state elements with separate next-state logic; the state registers follow the FSM naming of REF-003, for example `reg_fsm_srst_current_state`. They live in `m_vlsit_afifo_wr` and `m_vlsit_afifo_rd` because the top has no logic (REQ-FUNC-011). The request and acknowledge synchronizers are instances of `m_vlsit_afifo_sync` with `PARA_AFIFO_SYNC_W` = 1. `o_sw_rst_busy` is the output of its own flip-flop `reg_sw_rst_busy` (REQ-SRST-018), not a decode of the FSM state.
 - Names: every name defined in the `m_vlsit_afifo_*` modules uses the abbreviations of REF-003 NAM-08 and stays at 30 characters or less (NAM-07).
+- Rules of the RTL generator skill applied on 2026-12-17: every register has a load path outside its reset branch in every parameter configuration (R-100), checked by `vlsit_param_elab_check.py` over the default, all-off, all-on and inverted `PARA_AFIFO_MEM_USE_MACRO` builds (R-101); the RTL reads the same in simulation, synthesis and equivalence checking (R-102: no function reads a module signal, every variable index in range, no `default_nettype`); a selection with three or more branches is a `case` (R-019) and each signal of a process is assigned from one selection statement (R-107, COM-13); every technology-cell or macro instance is named `u_dont_touch_FUNC` (R-028, NAM-09); each stage stays within the depth goal of Section 13.1 or has a decision in Section 13.2 (R-104). `m_vlsit_afifo_wr`, `m_vlsit_afifo_rd` and `m_vlsit_afifo_mem` hold logic and wrapper instances; HIE-02 applies to the design top only, and their headers say so (R-011).
 
 ### 14.2 RTL hierarchy
 
@@ -1303,6 +1313,8 @@ Block simulation with a scoreboard (reference queue), formal checks of the point
 | TEST-023 | REQ-SRST-012, REQ-SRST-014, REQ-RESET-002 | After a software reset, repeat TEST-002 to TEST-004 | Same behavior as after a hardware reset | Directed | All |
 | TEST-024 | REQ-SRST-015, REQ-SRST-016 | Re-assert `i_rst_n_sw` in REL; hardware reset of one and of both domains during the sequence | Behavior of (DEC-031) and (DEC-032) | Directed | All |
 | TEST-025 | REQ-SRST-002, REQ-SRST-006 | CDC analysis of CDC-005 and CDC-006 | 1-bit synchronized levels, no logic before the first stage | CDC | All |
+| TEST-026 | REQ-SRST-019, REQ-SRST-003, REQ-SRST-004 | Software reset with 3 words in the FIFO and `i_rd_en` = 1 throughout (Example 10.7-1) | `o_rd_blk` = 1 from the read cycle in which `req_sync` = 1 until the read FSM is back in RUN; `o_empty` = 1 whenever `o_rd_blk` = 1; no read accepted while `o_rd_blk` = 1; `o_rd_blk` = 0 after the release | Directed | All |
+| TEST-027 | REQ-PPA-002 | `vlsit_logic_depth.py measure` for DEPTH 2, 8, 16, 32, 64 on the synthesis branch | Deepest path as listed in Section 13.2 (9, 13, 17, 19, 25 levels); paths over FREQ-001/FREQ-002 only where DEC-051 accepts them | Analysis | CFG-BASE and DEPTH sweep |
 
 ### 15.3 Assertions and coverage
 
@@ -1477,6 +1489,7 @@ set_max_delay <bound> -datapath_only \
 | REQ-SRST-016 | wr | TEST-024 | Simulation | All |
 | REQ-SRST-017 | wr, rd | TEST-021 | Simulation | All |
 | REQ-SRST-018 | wr | TEST-020, SVA-015, SVA-016 | Simulation, inspection | All |
+| REQ-SRST-019 | rd, top | TEST-026, SVA-008 | Simulation, inspection | All |
 | REQ-RTL-001 | All | TEST-016 | Lint, inspection | All |
 | REQ-RTL-002 | sync | TEST-019 | Lint, inspection | All |
 | REQ-RTL-003 | cell_sync, ram_macro | TEST-016 | Lint (rule check NAM-09), inspection | All |
@@ -1484,6 +1497,7 @@ set_max_delay <bound> -datapath_only \
 | REQ-VER-002 | Verification model | TEST-010 | Simulation | CFG-MACRO |
 | REQ-VER-003 | Example cell models | TEST-009 | Simulation | CFG-CELL |
 | REQ-PERF-001, REQ-PPA-001 | - | N/A (not specified) | N/A (not specified) | All |
+| REQ-PPA-002 | wr, rd | TEST-027 | Depth measurement (generic gates) | CFG-BASE and DEPTH sweep |
 | REQ-DFT-001 | - | N/A (not specified) | Inspection | All |
 | REQ-PD-001 | Constraint files | TEST-018 | STA | All |
 
@@ -1503,6 +1517,7 @@ set_max_delay <bound> -datapath_only \
 | ASM-005 | Assumption | No FIFO operation (write or read) starts before both domains have left reset. Consequence, not a requirement: if one domain is reset alone after the FIFO was used, the pointer state of the two domains becomes inconsistent and the IP does not detect it. | Integration and reset sequencing | Confirmed by the requester (first sentence) |
 | ASM-006 | Assumption | Both clocks run during the whole software reset. If a clock stops, the handshake waits until it runs again; there is no timeout. | Section 10.7 | Closed by DEC-036 |
 | ASM-007 | Assumption | The real-world applications of section 1.4 are proposed by the author from the common industrial use of this kind of block and confirmed by the user | Section 1.4 only; no requirement depends on them | Confirmed by the user, 2026-11-02 |
+| ASM-008 | Assumption | No library is chosen, so the depth goal of Section 13.1 is technology-independent: generic gate levels of the yosys `synth` netlist, about one FO4 each. | Section 13.1, 13.2 | Given by the user 2026-12-17 (DEC-050) |
 
 ### 20.2 Closed decisions
 
@@ -1556,6 +1571,10 @@ set_max_delay <bound> -datapath_only \
 | DEC-046 | The folders `rtl_lib` and `rtl_cells` are moved to `common_rtl/000_Common`. Library wrappers, cells, and macro models of this and of every later IP are written in `000_Common`, not in the folder of the IP. This replaces the location in DEC-044; the content and the roles are unchanged. | Requester | Section 14.2 |
 | DEC-047 | The cell and macro models follow the skill rule R-032: the module name is `VLSIT_CELL_FUNCTION`, and the header states that the model is synthesizable RTL and that a real design uses the cell of the synthesis library. The models of this IP are renamed `EX_SYNC_*` to `VLSIT_CELL_SYNC_*` and `EX_SRAM_1W1R` to `VLSIT_CELL_SRAM_1W1R`; pin and parameter names keep the library style (DEC-041, DEC-042). Where an earlier decision names a model by its old name, the new name applies. The basic cells (gates, multiplexers, flip-flops, latches, clock cells) are delivered in the same folder `000_Common/rtl_cells`. | Requester | REQ-VER-003, Section 14.4 |
 | DEC-048 | The metastability model of `m_vlsit_afifo_cell_sync` is in the first flop. When the input changed less than the window W before the capturing edge, the flop captures the new or the old value with a probability of 50% each; otherwise it captures as a plain flop. W is a percentage of the measured period of `i_clk_dst`, set by `+AFIFO_MSYNC_WIN_PCT` (default 10, 0 to 100). The latency after the first capturing edge is S-1 or S. Reason: with an independent random extra latency of 0 to 2 cycles on every change (DEC-012), two bits of one Gray pointer that change one source cycle apart were reordered, so the read side saw a code that the write side never produced, a false empty and a drop of the destination VALID in the AXI bridge simulations (AXI-SVA-02, AXI-SVA-09). A physical aperture only affects a change that is close to the capturing edge, so with W shorter than the source clock period no two bits of a pointer are late at the same edge. Condition: the source clock is at most 100 / WIN_PCT times faster than the destination clock (10 times at the default). | Requester ("aperture window, W as a percentage of the clock period, 50% old or new in the first flop") | REQ-VER-001, Section 10.6.4, TEST-008 |
+| DEC-049 | Additive output `o_rd_blk` of `m_vlsit_afifo_rd` and `m_vlsit_afifo_top`: the read block term `rd_blk` exported without a register, so that a consumer that registers the read data can drop its stored words on a flush. Question: export the block term? Options: no port / combinational copy / registered copy. Answer: combinational copy, left open when unused. Added in RTL commit 5d88bbb on 2026-12-05; recorded here on 2026-12-17. Status: Confirmed by the designer. | Requester | REQ-SRST-019, Sections 6.2, 10.7.2, TEST-026 |
+| DEC-050 | Combinational depth goal: 20 generic gate levels per stage for CLK-WR and CLK-RD, no frequency. Question: target of Section 13.1? Options: goal of 20 levels without frequency / hard 500 MHz with 15 levels / measure only. Answer 2026-12-17: goal of 20 levels, frequency N/A (not specified, DEC-015), because no library or frequency is set (DEC-015). Status: Confirmed by the designer. | Requester | REQ-PPA-002, Section 13.1, ASM-008 |
+| DEC-051 | DP-001 and DP-002 exceed the 20-level goal for DEPTH >= 64 (25 levels measured at DEPTH 64). Question: decision for the over-goal threshold path? Options: accept, no RTL change / goal scaled with DEPTH / register the threshold flags (+1 cycle). Answer 2026-12-17: accept with no RTL change; the threshold flags stay combinational and the STA of the integration decides. Status: Confirmed by the designer. | Requester | REQ-PPA-002, Section 13.2, TEST-027 |
+| DEC-052 | Figure sources: the software reset FSMs and the handshake sequence of Section 10.7.2 are draw.io drawings with SVG exports instead of Mermaid blocks, and every waveform of Sections 10.6 and 10.7.4 has a WaveJSON source beside its SVG, generated from the simulation VCD. Answer 2026-12-17: convert all 21 waveforms. Status: Confirmed by the designer. | Requester | Sections 10.1, 10.6, 10.7 |
 
 ### 20.3 Open decisions
 

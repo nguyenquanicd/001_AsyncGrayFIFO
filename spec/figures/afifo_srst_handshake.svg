@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1134" height="984" viewBox="170 30 1134 984" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="170" y="30" width="1134" height="984" fill="#FFFFFF"/>
+<rect x="200" y="60" width="180" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="290" y="86" text-anchor="middle">Software (reset</text>
+<text x="290" y="108" text-anchor="middle">controller)</text>
+<rect x="420" y="60" width="220" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="530" y="86" text-anchor="middle">Write domain (FSM,</text>
+<text x="530" y="108" text-anchor="middle">pointer)</text>
+<rect x="850" y="60" width="200" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="950" y="86" text-anchor="middle">Read domain (FSM,</text>
+<text x="950" y="108" text-anchor="middle">pointer)</text>
+<line x1="290" y1="120" x2="291" y2="120" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="290" y1="120" x2="290" y2="984" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="530" y1="120" x2="531" y2="120" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="530" y1="120" x2="530" y2="984" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="950" y1="120" x2="951" y2="120" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="950" y1="120" x2="950" y2="984" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="410" y="160" text-anchor="middle">i_rst_n_sw = 0</text>
+<text x="711" y="258" text-anchor="middle">writes blocked (wr_blk)</text>
+<text x="740" y="308" text-anchor="middle">req_wr = 1 (sync, S read edges)</text>
+<text x="1141" y="406" text-anchor="middle">blocked; RST: pointer = 0</text>
+<text x="740" y="456" text-anchor="middle">ack_rd = 1 (sync, S write edges)</text>
+<text x="736" y="554" text-anchor="middle">PTR: write pointer = 0; HOLD</text>
+<text x="410" y="604" text-anchor="middle">i_rst_n_sw = 1</text>
+<text x="740" y="668" text-anchor="middle">req_wr = 0 (sync)</text>
+<text x="1111" y="766" text-anchor="middle">read released first</text>
+<text x="740" y="816" text-anchor="middle">ack_rd = 0 (sync)</text>
+<text x="691" y="914" text-anchor="middle">write released last</text>
+<path d="M 290 170 L 530 170" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="530,170 518,176 518,164" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 530 234 L 580 234 L 580 268 L 530 268" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="530,268 542,262 542,274" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 530 318 L 950 318" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="950,318 938,324 938,312" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 950 382 L 1000 382 L 1000 416 L 950 416" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="950,416 962,410 962,422" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 950 466 L 530 466" fill="none" stroke="#000000" stroke-width="2.0" stroke-dasharray="8 4"/>
+<polygon points="530,466 542,460 542,472" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 530 530 L 580 530 L 580 564 L 530 564" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="530,564 542,558 542,570" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 290 614 L 530 614" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="530,614 518,620 518,608" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 530 678 L 950 678" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="950,678 938,684 938,672" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 950 742 L 1000 742 L 1000 776 L 950 776" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="950,776 962,770 962,782" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 950 826 L 530 826" fill="none" stroke="#000000" stroke-width="2.0" stroke-dasharray="8 4"/>
+<polygon points="530,826 542,820 542,832" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 530 890 L 580 890 L 580 924 L 530 924" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="530,924 542,918 542,930" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

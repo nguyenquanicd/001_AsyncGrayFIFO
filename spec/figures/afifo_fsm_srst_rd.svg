@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="738" height="588" viewBox="10 30 738 588" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="10" y="30" width="738" height="588" fill="#FFFFFF"/>
+<ellipse cx="235" cy="190" rx="75" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="235" y="197" text-anchor="middle">ENUM_ST_RUN</text>
+<ellipse cx="235" cy="390" rx="75" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="235" y="397" text-anchor="middle">ENUM_ST_RST</text>
+<ellipse cx="525" cy="190" rx="75" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="525" y="197" text-anchor="middle">ENUM_ST_ACK</text>
+<rect x="40" y="470" width="678" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="44" y="514" text-anchor="start">GLOBAL NEXT-STATE CONTROL</text>
+<text x="44" y="536" text-anchor="start">G1  ILLEGAL ENCODING (2'b11) -&gt; ENUM_ST_RUN</text>
+<text x="44" y="558" text-anchor="start">Recovery of an invalid state code; checked by t_fsm_state_fault</text>
+<path d="M 235 60 L 235 62.4161 L 235 65.4398 L 235 68.9844 L 235 72.963 L 235 77.2888 L 235 81.875 L 235 86.6348 L 235 91.4815 L 235 96.3281 L 235 101.088 L 235 105.674 L 235 110 L 235 114.326 L 235 118.912 L 235 123.672 L 235 128.519 L 235 133.365 L 235 138.125 L 235 142.711 L 235 147.037 L 235 151.016 L 235 154.56 L 235 157.584 L 235 160" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="235,160 229,148 241,148" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="141.9" y="96" width="186.2" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="235" y="117" text-anchor="middle">i_rst_n_rd == 1'b0</text>
+<path d="M 278.308 365.507 L 491.329 216.807" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="491.329,216.807 484.924,228.595 478.055,218.756" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="351.118" y="277.157" width="67.4" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="384.818" y="298.157" text-anchor="middle">always</text>
+<path d="M 450.135 188.201 L 310 190" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="310,190 321.922,183.846 322.076,195.845" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="341.417" y="175.101" width="77.3" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="380.067" y="196.101" text-anchor="middle">release</text>
+<path d="M 255.005 218.913 L 228.259 360.121" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="228.259,360.121 224.597,347.214 236.388,349.448" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="250.307" y="240.599" width="77.3" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="288.957" y="261.599" text-anchor="middle">w_req_s</text>
+<path d="M 178.75 209.843 L 178.607 213.972 L 178.229 219.492 L 177.695 226.125 L 177.083 233.593 L 176.471 241.618 L 175.938 249.922 L 175.56 258.225 L 175.417 266.25 L 175.586 273.718 L 176.146 280.351 L 177.174 285.872 L 178.75 290 L 181.129 293.038 L 184.391 295.479 L 188.345 297.338 L 192.801 298.627 L 197.569 299.359 L 202.461 299.548 L 207.285 299.207 L 211.852 298.348 L 215.971 296.984 L 219.454 295.13 L 222.111 292.797 L 223.75 290 L 224.328 286.26 L 224.022 281.259 L 222.979 275.25 L 221.344 268.485 L 219.261 261.215 L 216.877 253.693 L 214.337 246.171 L 211.785 238.901 L 209.368 232.136 L 207.232 226.126 L 205.52 221.126 L 204.379 217.386" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="204.379,217.386 213.619,227.113 202.142,230.614" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 536.25 160.339 L 536.107 156.717 L 535.729 151.873 L 535.195 146.052 L 534.583 139.498 L 533.971 132.456 L 533.438 125.17 L 533.06 117.883 L 532.917 110.841 L 533.086 104.288 L 533.646 98.4668 L 534.674 93.6228 L 536.25 90 L 538.568 87.2822 L 541.667 85.0017 L 545.391 83.1756 L 549.583 81.8209 L 554.089 80.9547 L 558.75 80.594 L 563.411 80.7558 L 567.917 81.4573 L 572.109 82.7154 L 575.833 84.5472 L 578.932 86.9697 L 581.25 90 L 582.826 94.1284 L 583.854 99.6485 L 584.414 106.282 L 584.583 113.75 L 584.44 121.775 L 584.062 130.078 L 583.529 138.382 L 582.917 146.407 L 582.305 153.875 L 581.771 160.508 L 581.393 166.028 L 581.25 170.157" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="581.25,170.157 575.67,157.956 587.662,158.372" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

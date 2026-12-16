@@ -1,0 +1,77 @@
+{
+  "title": "Software reset four-phase handshake",
+  "out_name": "afifo_srst_handshake.drawio",
+  "participants": [
+    {
+      "id": "SW",
+      "label": "Software (reset controller)"
+    },
+    {
+      "id": "W",
+      "label": "Write domain (FSM, pointer)"
+    },
+    {
+      "id": "R",
+      "label": "Read domain (FSM, pointer)"
+    }
+  ],
+  "messages": [
+    {
+      "src": "SW",
+      "dst": "W",
+      "text": "i_rst_n_sw = 0"
+    },
+    {
+      "src": "W",
+      "dst": "W",
+      "text": "writes blocked (wr_blk)"
+    },
+    {
+      "src": "W",
+      "dst": "R",
+      "text": "req_wr = 1 (sync, S read edges)"
+    },
+    {
+      "src": "R",
+      "dst": "R",
+      "text": "blocked; RST: pointer = 0"
+    },
+    {
+      "src": "R",
+      "dst": "W",
+      "text": "ack_rd = 1 (sync, S write edges)",
+      "kind": "reply"
+    },
+    {
+      "src": "W",
+      "dst": "W",
+      "text": "PTR: write pointer = 0; HOLD"
+    },
+    {
+      "src": "SW",
+      "dst": "W",
+      "text": "i_rst_n_sw = 1"
+    },
+    {
+      "src": "W",
+      "dst": "R",
+      "text": "req_wr = 0 (sync)"
+    },
+    {
+      "src": "R",
+      "dst": "R",
+      "text": "read released first"
+    },
+    {
+      "src": "R",
+      "dst": "W",
+      "text": "ack_rd = 0 (sync)",
+      "kind": "reply"
+    },
+    {
+      "src": "W",
+      "dst": "W",
+      "text": "write released last"
+    }
+  ]
+}

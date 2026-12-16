@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "approved",
+  "campaign_id": "asyncgrayfifo-verilator",
+  "measured_at": "2026-12-16T20:37:10.133923+07:00",
+  "host": {
+    "os": "Windows 10.0 build 26300",
+    "ram_total_bytes": 16357158912,
+    "ram_available_bytes": 3128401920,
+    "ram_status": "measured",
+    "disk_path_or_volume": "workspace volume",
+    "disk_free_bytes": 10505302016,
+    "disk_status": "measured",
+    "measurement_method": "Python 3.12 Windows GlobalMemoryStatusEx and shutil.disk_usage"
+  },
+  "limits": {
+    "reserved_host_ram_bytes": 1610612736,
+    "simulation_ram_budget_bytes": 1342177280,
+    "max_concurrent_jobs": 1,
+    "disk_stop_free_bytes": 4294967296,
+    "expected_max_run_output_bytes": 268435456,
+    "verified_replay_output_estimate_bytes": 67108864,
+    "focused_threshold_output_estimate_bytes": 134217728,
+    "output_estimation_method": "Proposed ceiling for one bounded block compile/sim pilot. Remeasure actual peak RAM, runtime, and output before scaling."
+  },
+  "waveform_policy": {
+    "default_capture": "only_when_required_by_test_or_review",
+    "planned_signal_scope": "WR/RD clocks, HW/SW reset, enables, data, flags and REQ/SRST pointer and handshake channels",
+    "planned_time_windows": "One bounded checkpoint window per priority test, no whole hierarchy capture",
+    "failure_diagnostic": "rerun_same_configuration_and_seed_with_targeted_capture"
+  },
+  "compression": {
+    "method": "none",
+    "round_trip_hash_required": true
+  },
+  "review": {
+    "reviewer": "Nguyễn Quân",
+    "decision": "approved",
+    "record": "docs/00_plan/signoff.md"
+  }
+}

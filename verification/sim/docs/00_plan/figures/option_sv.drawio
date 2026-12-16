@@ -1,0 +1,25 @@
+<mxfile host="app.diagrams.net">
+<diagram id="afifo" name="SystemVerilog environment option"><mxGraphModel page="1" pageWidth="1170" pageHeight="827"><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="scenario" value="afifo_scenarios
+Ca kiểm thử + seed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="50" y="60" width="190" height="60" as="geometry"/></mxCell>
+<mxCell id="driver" value="afifo_driver
+Clock/reset, WR/RD source" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="330" y="60" width="205" height="60" as="geometry"/></mxCell>
+<mxCell id="dut" value="DUT boundary
+m_vlsit_afifo_top" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="640" y="60" width="190" height="60" as="geometry"/></mxCell>
+<mxCell id="monitor" value="afifo_monitor
+Pre/post-edge sampler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="640" y="270" width="190" height="60" as="geometry"/></mxCell>
+<mxCell id="check" value="afifo_checks
+Bind: pointer, flags, req/ack" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="905" y="165" width="190" height="60" as="geometry"/></mxCell>
+<mxCell id="score" value="afifo_reference
+Queue + visibility scoreboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="355" y="270" width="205" height="60" as="geometry"/></mxCell>
+<mxCell id="coverage" value="afifo_coverage
+Event bins and assertion hits" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="640" y="460" width="190" height="60" as="geometry"/></mxCell>
+<mxCell id="legend" value="Xanh lam: chủ động   Xanh lục: thụ động   Vàng: DUT   Mũi tên: hướng truyền tín hiệu hoặc giao dịch" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1"><mxGeometry x="50" y="540" width="980" height="30" as="geometry"/></mxCell>
+<mxCell id="edge0" value="requests + data" source="scenario" target="driver" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="edge1" value="clocks, resets, EN, data, thresholds" source="driver" target="dut" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="edge2" value="ports + edge snapshots" source="dut" target="monitor" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="edge3" value="internal observations via bind" source="dut" target="check" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="edge4" value="accepted data + flags" source="monitor" target="score" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="edge5" value="scenario events" source="monitor" target="coverage" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="edge6" value="assertion hits" source="check" target="coverage" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

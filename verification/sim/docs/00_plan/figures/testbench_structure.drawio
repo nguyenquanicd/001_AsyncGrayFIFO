@@ -1,0 +1,24 @@
+<mxfile host="app.diagrams.net">
+<diagram id="svstructure" name="AsyncGrayFIFO testbench structure"><mxGraphModel page="1" pageWidth="1170" pageHeight="827"><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="top" value="tb_afifo.sv | tb_afifo" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="415" y="35" width="240" height="60" as="geometry"/></mxCell>
+<mxCell id="scenario" value="tests/t_reset_traffic.svh + afifo_scenarios.svh" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="30" y="170" width="220" height="60" as="geometry"/></mxCell>
+<mxCell id="drive" value="afifo_driver.svh | Clock/reset and request tasks" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="320" y="170" width="230" height="60" as="geometry"/></mxCell>
+<mxCell id="du" value="DUT boundary | m_vlsit_afifo_top dut" style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="640" y="170" width="240" height="60" as="geometry"/></mxCell>
+<mxCell id="bind" value="afifo_checks.sv | bind wr/rd for Gray and reset internals" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="875" y="330" width="230" height="60" as="geometry"/></mxCell>
+<mxCell id="mon" value="afifo_monitor.svh | Sample WR/RD pre-edge + outputs after update" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="560" y="340" width="235" height="60" as="geometry"/></mxCell>
+<mxCell id="ref" value="afifo_reference.svh | FIFO queue and domain visibility" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="225" y="485" width="235" height="60" as="geometry"/></mxCell>
+<mxCell id="cov" value="afifo_coverage.svh | Event bins and checkpoint summary" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="655" y="485" width="235" height="60" as="geometry"/></mxCell>
+<mxCell id="legend" value="Xanh lam: driver/test chủ động | xanh lục: monitor/checker thụ động | vàng: DUT | mũi tên: hướng kết nối" style="text;whiteSpace=wrap;align=left;" vertex="1" parent="1"><mxGeometry x="30" y="610" width="1000" height="35" as="geometry"/></mxCell>
+<mxCell id="e0" source="top" target="scenario" value="test selector + seed" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e1" source="top" target="drive" value="initialization" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" source="top" target="du" value="parameter overrides" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" source="scenario" target="drive" value="scenario calls" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" source="drive" target="du" value="clock / reset / data / requests" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" source="du" target="mon" value="top port observations" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e6" source="du" target="bind" value="internal pointers, FSM and handshake" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e7" source="mon" target="ref" value="accepted WR/RD events" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e8" source="mon" target="cov" value="boundary events + edge times" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e9" source="bind" target="cov" value="property activity" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e10" source="ref" target="cov" value="matching/check status" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

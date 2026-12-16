@@ -1,0 +1,122 @@
+{
+  "page_name": "FIFO_MODES",
+  "out_name": "afifo_modes.drawio",
+  "function": "Observable modes of the FIFO (Section 10.1)",
+  "initial": "MODE_EMPTY",
+  "reset": {
+    "signal": "i_rst_n_wr, i_rst_n_rd",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "MODE_EMPTY",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "MODE_PARTIAL",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "MODE_FULL",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "MODE_SW_RST",
+      "conditional_exit": true,
+      "hold_conditions": []
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "write seen",
+      "expression": "a write seen by the read domain (synchronized write pointer != read pointer)"
+    },
+    {
+      "label": "last word read",
+      "expression": "read accepted and the read pointer reaches the synchronized write pointer"
+    },
+    {
+      "label": "last entry written",
+      "expression": "write accepted and the write pointer reaches the full condition with the synchronized read pointer"
+    },
+    {
+      "label": "read seen",
+      "expression": "a read seen by the write domain (full condition no longer true)"
+    },
+    {
+      "label": "both FSMs in RUN",
+      "expression": "read reset FSM and write reset FSM back in ENUM_ST_RUN (read side first)"
+    }
+  ],
+  "global_overrides": [
+    {
+      "id": "G1",
+      "source": "MODE_EMPTY, MODE_PARTIAL or MODE_FULL",
+      "destination": "MODE_SW_RST",
+      "expression": "i_rst_n_sw == 0 with the write FSM in ENUM_ST_RUN",
+      "note": "Software reset has priority over the FIFO modes; a hardware reset has priority over all (DEC-031)"
+    }
+  ],
+  "transitions": [
+    {
+      "src": "MODE_EMPTY",
+      "dst": "MODE_EMPTY",
+      "label": "",
+      "route_type": "curved"
+    },
+    {
+      "src": "MODE_EMPTY",
+      "dst": "MODE_PARTIAL",
+      "label": "write seen",
+      "route_type": "straight"
+    },
+    {
+      "src": "MODE_PARTIAL",
+      "dst": "MODE_PARTIAL",
+      "label": "",
+      "route_type": "curved"
+    },
+    {
+      "src": "MODE_PARTIAL",
+      "dst": "MODE_EMPTY",
+      "label": "last word read",
+      "route_type": "curved"
+    },
+    {
+      "src": "MODE_PARTIAL",
+      "dst": "MODE_FULL",
+      "label": "last entry written",
+      "route_type": "straight"
+    },
+    {
+      "src": "MODE_FULL",
+      "dst": "MODE_FULL",
+      "label": "",
+      "route_type": "curved"
+    },
+    {
+      "src": "MODE_FULL",
+      "dst": "MODE_PARTIAL",
+      "label": "read seen",
+      "route_type": "curved"
+    },
+    {
+      "src": "MODE_SW_RST",
+      "dst": "MODE_SW_RST",
+      "label": "",
+      "route_type": "curved"
+    },
+    {
+      "src": "MODE_SW_RST",
+      "dst": "MODE_EMPTY",
+      "label": "both FSMs in RUN",
+      "route_type": "straight"
+    }
+  ],
+  "layout": {
+    "route_candidates": 30
+  }
+}

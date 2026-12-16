@@ -1,0 +1,111 @@
+{
+  "page_name": "FSM_SRST_WR",
+  "out_name": "afifo_fsm_srst_wr.drawio",
+  "function": "Write software reset FSM of m_vlsit_afifo_wr (CLK-WR)",
+  "initial": "ENUM_ST_RUN",
+  "reset": {
+    "signal": "i_rst_n_wr",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "ENUM_ST_RUN",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_REQ",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_PTR",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_HOLD",
+      "conditional_exit": true,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_REL",
+      "conditional_exit": true,
+      "hold_conditions": []
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "flush done",
+      "expression": "!w_ack_s && (w_rgray_s == '0)"
+    }
+  ],
+  "global_overrides": [
+    {
+      "id": "G1",
+      "source": "ANY ILLEGAL ENCODING (3'b101, 3'b110, 3'b111)",
+      "destination": "ENUM_ST_RUN",
+      "expression": "default branch of the next-state case",
+      "note": "Recovery of an invalid state code; checked by t_fsm_state_fault"
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_RUN",
+      "dst": "ENUM_ST_RUN",
+      "label": "",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_RUN",
+      "dst": "ENUM_ST_REQ",
+      "label": "!i_rst_n_sw",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_REQ",
+      "dst": "ENUM_ST_REQ",
+      "label": "",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_REQ",
+      "dst": "ENUM_ST_PTR",
+      "label": "w_ack_s",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_PTR",
+      "dst": "ENUM_ST_HOLD",
+      "label": "always",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_HOLD",
+      "dst": "ENUM_ST_HOLD",
+      "label": "",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_HOLD",
+      "dst": "ENUM_ST_REL",
+      "label": "i_rst_n_sw",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_REL",
+      "dst": "ENUM_ST_REL",
+      "label": "",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_REL",
+      "dst": "ENUM_ST_RUN",
+      "label": "flush done",
+      "route_type": "straight"
+    }
+  ],
+  "layout": {
+    "route_candidates": 30
+  }
+}

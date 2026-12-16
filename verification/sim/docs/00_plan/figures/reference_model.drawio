@@ -1,0 +1,18 @@
+<mxfile host="app.diagrams.net">
+<diagram id="scoreboard" name="afifo_reference"><mxGraphModel page="1" pageWidth="1000" pageHeight="700"><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="wr" value="afifo_monitor: accepted WR" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="60" y="80" width="195" height="55" as="geometry"/></mxCell>
+<mxCell id="rd" value="afifo_monitor: accepted RD" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="60" y="245" width="195" height="55" as="geometry"/></mxCell>
+<mxCell id="queue" value="afifo_reference: transaction queue and epoch" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="335" y="80" width="235" height="55" as="geometry"/></mxCell>
+<mxCell id="cmp" value="afifo_reference: compare head + end-of-test balance" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="655" y="245" width="230" height="55" as="geometry"/></mxCell>
+<mxCell id="rst" value="afifo_monitor: read block / hardware reset" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="60" y="410" width="220" height="55" as="geometry"/></mxCell>
+<mxCell id="counts" value="afifo_reference: independent physical occupancy and visibility" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="335" y="410" width="235" height="70" as="geometry"/></mxCell>
+<mxCell id="note" value="Xanh lục: event thụ động nhìn ở cổng DUT | xanh lam: mô hình, chỉ cập nhật trạng thái của oracle" style="text;whiteSpace=wrap;align=left;" vertex="1" parent="1"><mxGeometry x="60" y="540" width="810" height="35" as="geometry"/></mxCell>
+<mxCell id="e0" source="wr" target="queue" value="enqueue word and epoch" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e1" source="rd" target="cmp" value="pre-edge data at accept" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" source="queue" target="cmp" value="expected in-order head" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" source="rst" target="queue" value="discard remaining words at the cut" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" source="wr" target="counts" value="write count and source edge" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" source="rd" target="counts" value="read count and source edge" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e6" source="rst" target="counts" value="epoch reset" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>
